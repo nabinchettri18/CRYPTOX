@@ -1262,48 +1262,11 @@
   }
 
   /* ========== AUTH ========== */
-  function register() {
-    const name = document.getElementById('regName').value.trim();
-    const email = document.getElementById('regEmail').value.trim().toLowerCase();
-    const pass = document.getElementById('regPass').value;
-    const pass2 = document.getElementById('regPass2').value;
-    if (!name || !email || !pass) return showToast('Fill all fields', 'error');
-    if (!/^[a-z0-9._%+-]+@gmail\.com$/i.test(email)) return showToast('Gmail only', 'error');
-    if (pass.length < 8) return showToast('Min 8 chars', 'error');
-    if (pass !== pass2) return showToast('Passwords mismatch', 'error');
-    if (users.find(u => u.email === email)) return showToast('Email exists', 'error');
-    const user = { name, email, pass, uid: 'CX' + Date.now().toString().slice(-8), since: new Date().toLocaleDateString('en-IN', { day: 'numeric', month: 'short', year: 'numeric' }) };
-    users.push(user);
-    localStorage.setItem('cx_users', JSON.stringify(users));
-    currentUser = user;
-    localStorage.setItem('cx_current', email);
-    closeModal('registerModal');
-    updateAuthUI();
-    showToast(`Welcome ${name}! 🎉`);
-    ['regName','regEmail','regPass','regPass2'].forEach(id => document.getElementById(id).value = '');
-  }
+  function register() { window.location.href = '/login'; }
 
-  function login() {
-    const email = document.getElementById('loginEmail').value.trim().toLowerCase();
-    const pass = document.getElementById('loginPass').value;
-    const user = users.find(u => u.email === email && u.pass === pass);
-    if (!user) return showToast('Invalid credentials', 'error');
-    currentUser = user;
-    localStorage.setItem('cx_current', email);
-    closeModal('loginModal');
-    updateAuthUI();
-    showToast(`Welcome back, ${user.name}!`);
-    document.getElementById('loginEmail').value = '';
-    document.getElementById('loginPass').value = '';
-  }
+  function login() { window.location.href = '/login'; }
 
-  function logout() {
-    currentUser = null;
-    localStorage.removeItem('cx_current');
-    updateAuthUI();
-    showPage('p2p');
-    showToast('Logged out', 'info');
-  }
+  function logout() { window.location.href = '/login'; }
 
   function updateAuthUI() {
     if (currentUser) {
@@ -1345,17 +1308,7 @@
     openModal('depositModal');
   }
 
-  function submitDeposit(type) {
-    if (type === 'inr') {
-      showToast('Payment Failed: UTR / Reference number invalid or not found', 'error');
-      document.getElementById('inrUTR').value = '';
-      closeModal('depositModal');
-    } else {
-      showToast('Payment Failed: Binance TXN ID invalid or not found', 'error');
-      document.getElementById('usdTXN').value = '';
-      closeModal('depositModal');
-    }
-  }
+  function submitDeposit() { showToast('Deposits are disabled in preview mode. Do not send funds.', 'info'); closeModal('depositModal'); }
 
   /* ========== RENDER ADS (FIXED PRICE RANGE) ========== */
   function renderAds() {
@@ -1483,20 +1436,7 @@
     }
   }
 
-  function confirmOrder() {
-    if (!currentAd || !currentUser) return;
-    const amt = parseFloat(document.getElementById('orderAmount').value) || 0;
-    if (currentTab === 'buy') {
-      if (amt < currentAd.min || amt > currentAd.max) {
-        return showToast(`Amount ₹${fmt(currentAd.min, 0)}-₹${fmt(currentAd.max, 0)}`, 'error');
-      }
-    } else {
-      if (amt < currentAd.min || amt > currentAd.max) {
-        return showToast(`Amount ${fmt(currentAd.min)}-${fmt(currentAd.max)} USDT`, 'error');
-      }
-    }
-    showToast('You don\'t have any balance on your app', 'error');
-  }
+  function confirmOrder() { showToast('Trading is disabled in preview mode. No order was created.', 'info'); closeModal('orderModal'); }
 
   /* ========== PROFILE / ORDERS / WALLET ========== */
   function updateProfilePage() {
