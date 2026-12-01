@@ -2,6 +2,7 @@
 import { useState } from "react";
 import Link from "next/link";
 import { createSupabaseBrowserClient } from "@/lib/supabase/client";
+import { getPublicAuthError } from "@/lib/auth-errors";
 
 type Stage = "auth" | "enroll" | "challenge";
 export default function LoginPage() {
@@ -34,7 +35,7 @@ export default function LoginPage() {
       if (mode === "signup") {
         const { data, error: signUpError } = await supabase.auth.signUp({ email, password });
         if (signUpError) throw signUpError;
-        if (!data.session) throw new Error("Email confirmation is enabled in Supabase. Disable Confirm email in Auth settings to allow authenticator-only verification.");
+        if (!data.session) throw new Error("signup_confirmation_required");
         await startEnrollment();
       } else {
         const { error: signInError } = await supabase.auth.signInWithPassword({ email, password });
@@ -44,7 +45,7 @@ export default function LoginPage() {
         const verified = factors.totp.find(f => f.status === "verified");
         if (verified) await beginChallenge(verified.id); else await startEnrollment();
       }
-    } catch (err) { setError(err instanceof Error ? err.message : "Authentication failed"); }
+    } catch (err) { setError(getPublicAuthError(err, "Unable to complete sign-in. Please try again.")); }
     finally { setBusy(false); }
   }
   async function verifyCode(e: React.FormEvent) {
@@ -59,7 +60,7 @@ export default function LoginPage() {
       const { error: verifyError } = await supabase.auth.mfa.verify({ factorId, challengeId: cid, code: code.replace(/\s/g, "") });
       if (verifyError) throw verifyError;
       window.location.assign("/dashboard");
-    } catch (err) { setError(err instanceof Error ? err.message : "Code verification failed"); }
+    } catch (err) { setError(getPublicAuthError(err, "Unable to verify your code. Please try again.")); }
     finally { setBusy(false); }
   }
   return <main className="auth-shell"><Link className="brand" href="/">◈ CRYPTOX</Link><section className="auth-card">
