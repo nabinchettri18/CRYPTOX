@@ -4,8 +4,8 @@ import { useEffect, useMemo, useState } from "react";
 type Page = "p2p"|"markets"|"wallet"|"orders"|"profile"|"kyc"|"support"|"settings";
 type Tab = "buy"|"sell";
 type ToastState = {message:string;type:"info"|"error"|"success"}|null;
-const buyNames=["RajeshKumar","PriyaSharma","AmitSingh","SunitaVerma","VikramPatel","AnitaDesai","RameshGupta","KavitaReddy","SureshNair","MeenaJoshi","ArunMehta","DeepaKrishnan","SanjayRao","NishaAgarwal","ManojTiwari","PoojaChauhan","AlokMishra","RitikaSaxena","HarshVardhan","DivyaMenon"];
-const sellNames=["MohitRastogi","ShaliniBhatt","VarunShah","AnanyaGhosh","KaranMalik","SimranKaur","AdityaVarma","RadhikaNair","VishalSethi","IshaChopra","YashThakur","NehaBhardwaj","AkashArora","PreetiDeshmukh","RahulKashyap","KritikaMishra","SameerJoshi","JuhiPandey","NakulVerma","RiyaSen"];
+const buyNames=["AaravSharma","VivaanGupta","AdityaVerma","ArjunMehta","SaiKrishna","RohanPatel","RahulSingh","KaranMalhotra","AnanyaIyer","PriyaNair","NehaKapoor","SnehaReddy","PoojaChauhan","KavyaJoshi","IshitaBansal","MeeraDesai","AmitKumar","RajeshYadav","SanjayMishra","DeepakTiwari","NishaAgarwal","SimranKaur","HarpreetSingh","ManpreetGill","GurpreetSandhu","JaspreetKaur","RitikaSaxena","ShreyaMukherjee","AbhishekDas","SiddharthRao","TanviShah","AkashChopra","MohitArora","DivyaMenon","VarunNair","SureshPillai","VikramThakur","AnjaliPandey","RiyaSen","YashMalik","SaurabhJain","LakshmiKrishnan","SunilKumar","BharatPatel","TanyaAggarwal","NaveenReddy","SumanRoy","AjayGoyal","PranavKulkarni","SwatiMishra"];
+const sellNames=["ShubhamJoshi","AnkitBhardwaj","NitinChoudhary","TarunSethi","VikasSharma","GauravKhanna","AmanpreetSingh","NavdeepKaur","ParamjitGill","KuldeepSidhu","MandeepKaur","RavinderSingh","AmarjitSandhu","SandeepKumar","ChiragShah","DhruvPatel","YashviMehta","AditiSharma","AyeshaKhan","FatimaAnsari","ZoyaAli","ImranSheikh","SameerQureshi","FarhanAhmed","BilalKhan","RizwanMalik","MuskanVerma","KomalAhuja","PayalSoni","SakshiGupta","AmanKumar","RohitRaj","RajatWadhwa","KunalAgarwal","ParthDesai","OmPrakash","ChandanRoy","MadhavRao","BhawnaArora","KirtiNanda","ShivaniThakur","MonikaYadav","PrateekSinha","DineshKumar","PankajTripathi","AshishJain","RameshBabu","AnilKumar","RekhaDevi","BobbySingh"];
 const buyMethods=[["UPI","Paytm"],["Bank Transfer"],["UPI","PhonePe"],["Bank Transfer","UPI"],["UPI","Paytm","PhonePe"]];
 const sellMethods=[["UPI","GooglePay"],["PhonePe"],["Bank Transfer","UPI"],["Paytm","UPI"],["GooglePay","PhonePe"]];
 const nav=[{id:"p2p" as Page,label:"P2P",icon:"⇄"},{id:"markets" as Page,label:"Markets",icon:"▥"},{id:"wallet" as Page,label:"Wallet",icon:"▣"},{id:"orders" as Page,label:"Orders",icon:"☷"},{id:"profile" as Page,label:"Profile",icon:"♙"}];
@@ -26,7 +26,7 @@ function P2PPage({tab,setTab,price,toast}:{tab:Tab;setTab:(t:Tab)=>void;price:nu
     const baseNames=tab==="buy"?buyNames:sellNames;
     // Five unique merchants are shown. Every 10 seconds, a fresh batch appears;
     // names only recycle after the pool has been exhausted.
-    const batchSize=5;
+    const batchSize=15;
     const batchStart=(rotation*batchSize)%baseNames.length;
     const names=Array.from({length:batchSize},(_,i)=>baseNames[(batchStart+i)%baseNames.length]);
     const methods=tab==="buy"?buyMethods:sellMethods;
