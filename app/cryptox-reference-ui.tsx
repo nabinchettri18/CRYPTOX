@@ -19,8 +19,13 @@ function P2PPage({tab,setTab,price,toast}:{tab:Tab;setTab:(t:Tab)=>void;price:nu
   const [pay,setPay]=useState("all");
   const [amount,setAmount]=useState("");
   const [crypto,setCrypto]=useState("USDT");
+  const [rotation,setRotation]=useState(0);
+  useEffect(()=>{setRotation(0)},[tab]);
+  useEffect(()=>{const timer=setInterval(()=>setRotation(r=>r+1),10000);return()=>clearInterval(timer)},[]);
   const list=useMemo(()=>{
-    const names=tab==="buy"?buyNames:sellNames;
+    const baseNames=tab==="buy"?buyNames:sellNames;
+    // Rotate sellers every 10 seconds; names remain unique within each rendered list.
+    const names=baseNames.map((_,i)=>baseNames[(i+rotation)%baseNames.length]);
     const methods=tab==="buy"?buyMethods:sellMethods;
     return names.map((name,i)=>{
       const p=tab==="buy"?91+(i*17%39)/10:102+(i*19%31)/10;
