@@ -440,3 +440,8 @@
 @keyframes splashRain{0%{transform:translate3d(0,-15vh,0) rotate(-20deg);opacity:0}10%{opacity:.09}85%{opacity:.09}100%{transform:translate3d(35px,120vh,0) rotate(25deg);opacity:0}}
 @keyframes splashFade{from{opacity:0}to{opacity:1}}
 @media(max-width:480px){.splash-mark{width:108px;height:108px;margin-bottom:36px}.splash-center p{margin-bottom:68px}.splash-progress{width:62vw}}
+
+/* Authenticated mobile header: keep the exchange header compact. */
+.auth-header-actions{gap:0;}
+.auth-header-actions .btn{min-height:36px;padding:7px 13px;font-size:12px;}
+@media(max-width:480px){.top-header{padding-left:12px;padding-right:12px;gap:8px}.brand{gap:7px;min-width:0}.brand-icon{width:34px;height:34px;flex:0 0 34px}.brand-name{font-size:17px;white-space:nowrap}.header-right{gap:7px;flex:0 0 auto}.auth-header-actions .btn{padding:7px 11px;font-size:12px}}
