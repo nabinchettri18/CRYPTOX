@@ -5,8 +5,17 @@ import { createSupabaseBrowserClient } from "@/lib/supabase/client";
 type Page = "p2p"|"markets"|"wallet"|"orders"|"profile"|"kyc"|"support"|"settings";
 type Tab = "buy"|"sell";
 type ToastState = {message:string;type:"info"|"error"|"success"}|null;
-const buyNames=["AaravSharma","VivaanGupta","AdityaVerma","ArjunMehta","SaiKrishna","RohanPatel","RahulSingh","KaranMalhotra","AnanyaIyer","PriyaNair","NehaKapoor","SnehaReddy","PoojaChauhan","KavyaJoshi","IshitaBansal","MeeraDesai","AmitKumar","RajeshYadav","SanjayMishra","DeepakTiwari","NishaAgarwal","SimranKaur","HarpreetSingh","ManpreetGill","GurpreetSandhu","JaspreetKaur","RitikaSaxena","ShreyaMukherjee","AbhishekDas","SiddharthRao","TanviShah","AkashChopra","MohitArora","DivyaMenon","VarunNair","SureshPillai","VikramThakur","AnjaliPandey","RiyaSen","YashMalik","SaurabhJain","LakshmiKrishnan","SunilKumar","BharatPatel","TanyaAggarwal","NaveenReddy","SumanRoy","AjayGoyal","PranavKulkarni","SwatiMishra"];
-const sellNames=["ShubhamJoshi","AnkitBhardwaj","NitinChoudhary","TarunSethi","VikasSharma","GauravKhanna","AmanpreetSingh","NavdeepKaur","ParamjitGill","KuldeepSidhu","MandeepKaur","RavinderSingh","AmarjitSandhu","SandeepKumar","ChiragShah","DhruvPatel","YashviMehta","AditiSharma","AyeshaKhan","FatimaAnsari","ZoyaAli","ImranSheikh","SameerQureshi","FarhanAhmed","BilalKhan","RizwanMalik","MuskanVerma","KomalAhuja","PayalSoni","SakshiGupta","AmanKumar","RohitRaj","RajatWadhwa","KunalAgarwal","ParthDesai","OmPrakash","ChandanRoy","MadhavRao","BhawnaArora","KirtiNanda","ShivaniThakur","MonikaYadav","PrateekSinha","DineshKumar","PankajTripathi","AshishJain","RameshBabu","AnilKumar","RekhaDevi","BobbySingh"];
+// Synthetic demonstration identities. These are not real counterparties.
+const indianMale=["Aarav","Vivaan","Aditya","Arjun","Sai","Rohan","Rahul","Karan","Vikram","Amit","Raj","Sanjay","Deepak","Harpreet","Manpreet","Gurpreet","Jaspreet","Abhishek","Siddharth","Akash","Mohit","Varun","Suresh","Yash","Saurabh","Sunil","Bharat","Naveen","Ajay","Pranav","Ravi","Ankit","Nitin","Tarun","Vikas","Gaurav","Aman","Navdeep","Paramjit","Kuldeep","Ravinder","Amarjit","Chirag","Dhruv","Imran","Sameer","Farhan","Bilal","Rizwan","Rajat","Kunal","Parth","Om","Chandan","Madhav","Prateek"];
+const indianFemale=["Ananya","Priya","Neha","Sneha","Pooja","Kavya","Ishita","Meera","Nisha","Simran","Ritika","Shreya","Tanvi","Divya"];
+const indianSurnames=["Sharma","Gupta","Verma","Mehta","Krishna","Patel","Singh","Malhotra","Iyer","Nair","Reddy","Chauhan","Joshi","Bansal","Desai","Yadav","Mishra","Tiwari","Agarwal","Kaur","Gill","Sandhu","Mukherjee","Rao","Arora","Pillai","Thakur","Pandey","Jain","Roy","Goyal","Kulkarni","Bhardwaj","Choudhary","Sethi","Khanna","Sidhu","Kumar","Das","Kapoor","Menon","Shah","Saxena","Tripathi","Wadhwa","Ahuja","Soni","Bose","Chopra","Malik"];
+const foreignMale=["Liam","Noah","Oliver","Elijah","James","William","Benjamin","Lucas","Henry","Alexander","Mason","Ethan","Daniel","Jacob","Logan","Jackson","Sebastian","Jack","Aiden","Owen","Samuel","Leo","Gabriel","Julian"];
+const foreignFemale=["Olivia","Emma","Charlotte","Amelia","Sophia","Isabella"];
+const foreignSurnames=["Smith","Johnson","Brown","Taylor","Anderson","Thomas","Jackson","White","Harris","Martin","Thompson","Garcia","Martinez","Robinson","Clark","Lewis","Walker","Hall","Allen","Young","King","Wright","Scott","Green","Baker","Adams","Nelson","Hill","Campbell","Mitchell","Carter","Roberts","Phillips","Evans","Turner","Parker","Collins","Edwards","Stewart","Morris","Rogers","Reed","Cook","Morgan","Bell","Murphy","Bailey","Rivera","Cooper","Richardson"];
+function makeSyntheticNames(first:string[],last:string[],count:number){const out:string[]=[];for(const a of first)for(const b of last){out.push(a+b);if(out.length===count)return out;}if(out.length<count)throw new Error("Not enough unique synthetic name combinations");return out;}
+const syntheticNames=[...makeSyntheticNames(indianMale,indianSurnames,2800),...makeSyntheticNames(indianFemale,indianSurnames,700),...makeSyntheticNames(foreignMale,foreignSurnames,1200),...makeSyntheticNames(foreignFemale,foreignSurnames,300)];
+// Shuffle once so nationalities and genders are distributed throughout each 50-profile batch.
+for(let i=syntheticNames.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[syntheticNames[i],syntheticNames[j]]=[syntheticNames[j],syntheticNames[i]];}
 const buyMethods=[["UPI","Paytm"],["Bank Transfer"],["UPI","PhonePe"],["Bank Transfer","UPI"],["UPI","Paytm","PhonePe"]];
 const sellMethods=[["UPI","GooglePay"],["PhonePe"],["Bank Transfer","UPI"],["Paytm","UPI"],["GooglePay","PhonePe"]];
 const nav=[{id:"p2p" as Page,label:"P2P"},{id:"markets" as Page,label:"Markets"},{id:"wallet" as Page,label:"Wallet"},{id:"orders" as Page,label:"Orders"},{id:"profile" as Page,label:"Profile"}];
@@ -22,23 +31,20 @@ function P2PPage({tab,setTab,price,toast}:{tab:Tab;setTab:(t:Tab)=>void;price:nu
   const [crypto,setCrypto]=useState("USDT");
   const [rotation,setRotation]=useState(0);
   useEffect(()=>{setRotation(0)},[tab]);
-  useEffect(()=>{const timer=setInterval(()=>setRotation(r=>r+1),10000);return()=>clearInterval(timer)},[]);
+  useEffect(()=>{const timer=setInterval(()=>setRotation(r=>r+1),5000);return()=>clearInterval(timer)},[]);
   const list=useMemo(()=>{
-    const baseNames=tab==="buy"?buyNames:sellNames;
-    // Five unique merchants are shown. Every 10 seconds, a fresh batch appears;
-    // names only recycle after the pool has been exhausted.
-    const batchSize=15;
-    const batchStart=(rotation*batchSize)%baseNames.length;
-    const names=Array.from({length:batchSize},(_,i)=>baseNames[(batchStart+i)%baseNames.length]);
+    const batchSize=50;
+    const batchStart=(rotation*batchSize)%syntheticNames.length;
+    const names=Array.from({length:batchSize},(_,i)=>syntheticNames[(batchStart+i)%syntheticNames.length]);
     const methods=tab==="buy"?buyMethods:sellMethods;
     return names.map((name,i)=>{
       const p=tab==="buy"?91+(i*17%39)/10:102+(i*19%31)/10;
       const min=tab==="buy"?950+(i*137%900):10+(i*733%90)/10;
       const max=tab==="buy"?50000+(i*23741%450000):500+(i*317%9500);
       const pays=methods[i%methods.length];
-      return {name,price:p,min,max,available:tab==="buy"?Math.round(max/p):Math.round(max*1.2),methods:pays,orders:50+(i*71%2000),completion:(95+(i%49)/10).toFixed(1)};
+      return {name,price:p,min,max,available:tab==="buy"?Math.round(max/p):Math.round(max*1.2),methods:pays,orders:0,completion:""};
     });
-  },[tab]);
+  },[tab,rotation]);
   const filtered=list.filter(m=>(pay==="all"||m.methods.includes(pay))&&(!amount||(+amount>=m.min&&+amount<=m.max)));
   return <section className="page active">
     <div className="page-header"><h1 className="page-title">P2P Trading <small>Buy &amp; sell USDT</small></h1></div>
@@ -59,7 +65,7 @@ function P2PPage({tab,setTab,price,toast}:{tab:Tab;setTab:(t:Tab)=>void;price:nu
     </div>
     {filtered.map(m=><article className="ad-card" key={m.name} onClick={()=>toast("Trading is currently unavailable. No order was created.")}>
       <div className="ad-top">
-        <div className="merchant-cell"><div className="avatar md">{m.name[0]}</div><div className="merchant-info"><div className="name">{m.name} <span className="verified-badge">✔</span></div><div className="meta"><span>📋 {m.orders}</span><span>✔ {m.completion}%</span></div></div></div>
+        <div className="merchant-cell"><div className="avatar md">{m.name[0]}</div><div className="merchant-info"><div className="name">{m.name} <span className="verified-badge">DEMO</span></div><div className="meta"><span>Simulated profile · Not a real seller</span></div></div></div>
         <div className="ad-price"><div className={"price "+(tab==="buy"?"green":"red")}>₹{fmt(m.price)}</div><div className="unit">per {crypto}</div><div className={"tag "+(tab==="buy"?"b":"s")}>{tab==="buy"?"▼":"▲"} {((m.price/price-1)*100).toFixed(2)}%</div></div>
       </div>
       <div className="ad-details"><div className="ad-limit"><div>Available: <b>{fmt(m.available)} {crypto}</b></div><div>Limit: <b>{tab==="buy"?"₹"+fmt(m.min)+" – ₹"+fmt(m.max):fmt(m.min)+" – "+fmt(m.max)+" USDT"}</b></div><div className="pay-badges">{m.methods.map(x=><span className="pay-badge" key={x}>{x}</span>)}</div></div><button className={"order-btn "+tab} onClick={e=>{e.stopPropagation();toast("Trading is currently unavailable. No order was created.");}}>{tab==="buy"?"Buy":"Sell"}</button></div>
