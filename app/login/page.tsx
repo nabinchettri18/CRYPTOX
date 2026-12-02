@@ -63,7 +63,7 @@ export default function LoginPage() {
     } catch (err) { setError(getPublicAuthError(err, "Unable to verify your code. Please try again.")); }
     finally { setBusy(false); }
   }
-  return <main className="auth-shell"><Link className="brand" href="/">◈ CRYPTOX</Link><section className="auth-card">
+  return <main className="auth-shell"><Link className="brand auth-brand" href="/"><span className="auth-brand-mark">₿</span><span>Crypto<span>X</span></span></Link><section className="auth-card">
     <span className="eyebrow">SECURE ACCOUNT ACCESS</span>
     {stage === "auth" ? <>
       <h1>{mode === "login" ? "Welcome back" : "Create your account"}</h1>
