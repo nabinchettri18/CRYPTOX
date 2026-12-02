@@ -3,8 +3,8 @@ import "./globals.css";
 import "./cryptox-reference.css";
 
 export const metadata: Metadata = {
-  title: "CryptoX | P2P Trading Preview",
-  description: "CryptoX P2P trading platform preview",
+  title: "CryptoX | P2P Trading",
+  description: "Explore the CryptoX P2P trading interface and account tools.",
   icons: { icon: "/icon.svg", shortcut: "/icon.svg", apple: "/icon.svg" },
 };
 
