@@ -40,6 +40,7 @@ export default function Dashboard() {
     setLevel(data.currentLevel);
     setLoading(false);
     setRefreshing(false);
+    window.location.replace("/");
     if (showRefresh) setNotice("Your secure session is up to date.");
   }
 
