@@ -70,7 +70,7 @@
     .bnav-icon{width:34px;height:29px;display:flex;align-items:center;justify-content:center;border-radius:10px;color:inherit}
     .bnav-icon svg{width:23px;height:23px;display:block;stroke:currentColor;fill:none;stroke-width:1.9}
     .bnav-item.active{color:#fcd535}
-    .bnav-item.active .bnav-icon{background:rgba(252,213,53,.13)}
+    .bnav-item.active .bnav-icon{background:transparent}
     .bnav-item:active{transform:scale(.94)}
     @media(max-width:420px){.bnav-icon{width:31px;height:27px}.bnav-icon svg{width:21px;height:21px}.bnav-item{font-size:9px}}
 
