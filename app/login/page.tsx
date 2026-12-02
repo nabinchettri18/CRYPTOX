@@ -64,7 +64,7 @@ export default function LoginPage() {
       }
       const { error: verifyError } = await supabase.auth.mfa.verify({ factorId, challengeId: cid, code: code.replace(/\\s/g, "") });
       if (verifyError) throw verifyError;
-      window.location.assign("/dashboard");
+      window.location.assign("/");
     } catch (err) { setError(getPublicAuthError(err, "Unable to verify your code. Please try again.")); }
     finally { setBusy(false); }
   }
