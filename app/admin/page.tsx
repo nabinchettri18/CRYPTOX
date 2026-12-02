@@ -4,7 +4,7 @@ import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { createSupabaseBrowserClient } from "@/lib/supabase/client";
 
-type Section = "Overview" | "Users" | "Deposits" | "P2P Orders" | "Merchant Offers" | "Audit Log";
+type Section = "Overview" | "Users" | "Deposits" | "P2P Orders" | "Merchant Offers" | "Settings" | "Audit Log";
 type Row = Record<string, unknown>;
 const sections: Section[] = ["Overview","Users","Deposits","P2P Orders","Merchant Offers","Settings","Audit Log"];
 const tables: Record<string,string> = {Users:"profiles",Deposits:"deposit_requests","P2P Orders":"p2p_orders","Merchant Offers":"p2p_ads","Audit Log":"admin_audit_logs"};
