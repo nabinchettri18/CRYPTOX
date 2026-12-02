@@ -88,3 +88,29 @@
 @media(max-width:1000px){.dashboard-layout{grid-template-columns:215px minmax(0,1fr)}.dashboard-two-column{grid-template-columns:1fr}.dashboard-content{padding:26px}.account-chip-text{max-width:120px}}
 @media(max-width:720px){.dashboard-layout{grid-template-columns:1fr}.dashboard-sidebar{position:static;height:auto;min-height:auto;padding:14px 16px;border-right:0;border-bottom:1px solid #1b2634}.dashboard-brand{padding:3px 6px 13px;border-bottom:0}.dashboard-nav-label,.sidebar-security,.dashboard-sidebar-bottom{display:none}.dashboard-nav{display:flex;flex-direction:row;overflow-x:auto;gap:5px;padding:3px 0 1px}.dashboard-nav-item{flex:0 0 auto;width:auto;padding:9px 12px;font-size:11px}.dashboard-nav-icon{font-size:15px}.dashboard-topbar{height:62px;padding:0 16px}.dashboard-breadcrumb{font-size:11px}.dashboard-user-actions{gap:7px}.account-chip-text{display:none}.signout-button{padding:8px 9px}.dashboard-content{padding:22px 16px}.dashboard-heading-row{align-items:flex-start;flex-direction:column}.dashboard-heading-row .status{margin:0}.dashboard-stat-grid{grid-template-columns:1fr;gap:10px}.dashboard-stat-card{min-height:115px;padding:17px}.dashboard-stat-card strong{font-size:25px}.dashboard-panel{padding:17px}.dashboard-panel-header{align-items:flex-start}.quick-access-grid{gap:8px}.quick-access-grid button{padding:12px}.dashboard-footer{flex-direction:column}.security-detail-row{gap:10px}.security-detail-row .status{display:none}}
 @media(max-width:390px){.dashboard-breadcrumb span:first-child{display:none}.dashboard-breadcrumb{gap:7px}.quick-access-grid{grid-template-columns:1fr}.quick-access-grid button{display:grid;grid-template-columns:30px 1fr auto;column-gap:10px;align-items:center}.quick-icon{margin:0;grid-row:span 2}.quick-access-grid strong,.quick-access-grid small{margin:0}.quick-arrow{position:static;grid-row:span 2}}
+
+
+/* CryptoX authentication pages — match the black and Binance-yellow exchange UI */
+.auth-shell{min-height:100svh;max-width:520px;margin:0 auto;padding:22px 20px 34px;display:flex;flex-direction:column;gap:34px;background:#000}
+.auth-brand{display:flex;align-items:center;gap:10px;width:max-content;color:#fff;font-family:'DM Sans',sans-serif;font-size:22px;font-weight:800;letter-spacing:-.5px}
+.auth-brand-mark{width:42px;height:42px;border-radius:12px;background:linear-gradient(135deg,#fcd535,#f0b90b);color:#080808;display:inline-flex;align-items:center;justify-content:center;font-size:25px;font-weight:900;box-shadow:0 5px 18px rgba(252,213,53,.12)}
+.auth-brand>span:last-child>span{color:#fcd535}
+.auth-card{width:100%;background:#111;border:1px solid #292929;border-radius:20px;padding:30px 26px 28px;box-shadow:0 18px 50px rgba(0,0,0,.28);color:#fff}
+.auth-card .eyebrow{display:inline-block;color:#fcd535;font-size:11px;letter-spacing:.15em;font-weight:800}
+.auth-card h1{font:700 clamp(28px,7vw,36px)/1.14 'Space Grotesk',sans-serif;letter-spacing:-.04em;color:#fff;margin:17px 0 12px}
+.auth-card p{font-size:14px;line-height:1.65;color:#929292;margin:0 0 22px}
+.auth-card form{margin:0}
+.auth-card label{display:block;font-size:13px;font-weight:600;color:#bdbdbd;margin:18px 0}
+.auth-card input{display:block;width:100%;height:52px;margin-top:8px;padding:0 15px;background:#191919;border:1px solid #333;border-radius:11px;color:#fff;font-size:15px;outline:none;transition:border-color .18s,box-shadow .18s}
+.auth-card input::placeholder{color:#686868}
+.auth-card input:focus{border-color:#fcd535;box-shadow:0 0 0 3px rgba(252,213,53,.10)}
+.auth-card .button.primary{width:100%;min-height:52px;margin-top:8px;border:0;border-radius:11px;background:linear-gradient(135deg,#fcd535,#f0b90b);color:#080808;font-size:15px;font-weight:800;box-shadow:none}
+.auth-card .button.primary:disabled{opacity:.65;cursor:wait}
+.auth-card>small{display:block;margin-top:20px;color:#929292;font-size:13px;line-height:1.6}
+.auth-card .text-button{color:#fcd535;font-size:13px;font-weight:800;padding:0}
+.auth-card .security-note{display:block;margin-top:22px;padding-top:17px;border-top:1px solid #292929;color:#777;font-size:12px;line-height:1.65}
+.auth-card .auth-error{margin:16px 0 0;padding:11px 13px;border:1px solid #66343a;border-radius:10px;background:#241316;color:#ff8e99;font-size:13px}
+.auth-card .qr-wrap{display:flex;justify-content:center;margin:22px auto;padding:14px;background:#fff;border-radius:12px;width:max-content;max-width:100%}
+.auth-card .qr-wrap img{width:190px;height:190px;max-width:100%;object-fit:contain}
+.auth-card .secret{display:block;margin-top:8px;padding:12px;background:#191919;border:1px solid #333;border-radius:9px;color:#fcd535;overflow-wrap:anywhere}
+@media(max-width:480px){.auth-shell{padding:20px 16px 28px;gap:28px}.auth-card{padding:26px 20px 24px;border-radius:18px}.auth-brand{font-size:20px}.auth-brand-mark{width:38px;height:38px}}
