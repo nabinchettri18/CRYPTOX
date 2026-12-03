@@ -42,7 +42,6 @@ function P2PPage({tab,setTab,price,toast}:{tab:Tab;setTab:(t:Tab)=>void;price:nu
   const openSheet=(s:"asset"|"currency"|"filter")=>{setSearch("");setSheet(s)};
   return <section className="page active p2p-binance">
     <div className="p2p-market-tabs"><button aria-label="Back" onClick={()=>toast("You are on P2P trading.")}>‹</button><span>Express</span><b>P2P</b><span>Block Trade</span><span>Lifestyle</span></div>
-    <button className="p2p-kyc-notice" onClick={()=>toast("Complete the applicable identity checks before placing your first live trade.")}>ⓘ &nbsp;Complete KYC to make your first trade <span>›</span></button>
     <div className="p2p-controls"><div className="p2p-buy-switch"><button className={tab==="buy"?"active":""} onClick={()=>setTab("buy")}>Buy</button><button className={tab==="sell"?"active":""} onClick={()=>setTab("sell")}>Sell</button></div><button className="p2p-fiat" onClick={()=>openSheet("currency")}>{fiat}⌄</button></div>
     <div className="p2p-filterbar"><button onClick={()=>openSheet("asset")}><span className="coin-dot">{crypto==="USDT"?"₮":crypto==="BTC"?"₿":crypto==="ETH"?"♦":"◉"}</span>{crypto}⌄</button><button onClick={()=>openSheet("filter")}>Amount⌄</button><button onClick={()=>openSheet("filter")}>Payment⌄</button><button onClick={()=>openSheet("filter")}>☷</button><button className="p2p-filter-icon" onClick={()=>openSheet("filter")}>⚑</button></div>
     <div className="p2p-ad-list">{filtered.slice(0,30).map((m,i)=><article className="p2p-binance-ad" key={m.name+"-"+i}>
