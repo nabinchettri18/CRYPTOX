@@ -4,7 +4,7 @@ import { NextRequest, NextResponse } from "next/server";
 export async function GET(request: NextRequest) {
   const requestUrl = new URL(request.url);
   const code = requestUrl.searchParams.get("code");
-  const redirectUrl = new URL("/login?oauth=success", requestUrl.origin);
+  const redirectUrl = new URL("/", requestUrl.origin);
 
   if (!code) {
     return NextResponse.redirect(new URL("/login?error=oauth_callback_failed", requestUrl.origin));
