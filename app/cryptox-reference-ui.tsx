@@ -65,7 +65,7 @@ function P2PPage({tab,setTab,price,toast}:{tab:Tab;setTab:(t:Tab)=>void;price:nu
     </div>
     {filtered.map(m=><article className="ad-card" key={m.name} onClick={()=>toast("Trading is currently unavailable. No order was created.")}>
       <div className="ad-top">
-        <div className="merchant-cell"><div className="avatar md">{m.name[0]}</div><div className="merchant-info"><div className="name">{m.name} <span className="verified-badge">DEMO</span></div><div className="meta"><span>Simulated profile · Not a real seller</span></div></div></div>
+        <div className="merchant-cell"><div className="avatar md">{m.name[0]}</div><div className="merchant-info"><div className="name">{m.name}</div></div></div>
         <div className="ad-price"><div className={"price "+(tab==="buy"?"green":"red")}>₹{fmt(m.price)}</div><div className="unit">per {crypto}</div><div className={"tag "+(tab==="buy"?"b":"s")}>{tab==="buy"?"▼":"▲"} {((m.price/price-1)*100).toFixed(2)}%</div></div>
       </div>
       <div className="ad-details"><div className="ad-limit"><div>Available: <b>{fmt(m.available)} {crypto}</b></div><div>Limit: <b>{tab==="buy"?"₹"+fmt(m.min)+" – ₹"+fmt(m.max):fmt(m.min)+" – "+fmt(m.max)+" USDT"}</b></div><div className="pay-badges">{m.methods.map(x=><span className="pay-badge" key={x}>{x}</span>)}</div></div><button className={"order-btn "+tab} onClick={e=>{e.stopPropagation();toast("Trading is currently unavailable. No order was created.");}}>{tab==="buy"?"Buy":"Sell"}</button></div>
