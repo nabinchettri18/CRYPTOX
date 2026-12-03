@@ -27,7 +27,7 @@ for(const prefix of traderPrefixes){for(const suffix of traderSuffixes){const ha
 // Combine both name types, then fully shuffle the pool. Do not alternate personal and business names.
 const syntheticNames=[...personalDisplayNames,...businessDisplayNames];
 if(syntheticNames.length!==5000)throw new Error("P2P display-name pool must contain exactly 5,000 names");
-for(let i=syntheticNames.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[syntheticNames[i],syntheticNames[j]]=[syntheticNames[j],syntheticNames[i]];}
+function getRandomSellerBatch(){const pool=[...syntheticNames];for(let i=pool.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[pool[i],pool[j]]=[pool[j],pool[i]];}return pool.slice(0,50);}
 
 const buyMethods=[["UPI","Paytm"],["Bank Transfer"],["UPI","PhonePe"],["Bank Transfer","UPI"],["UPI","Paytm","PhonePe"]];
 const sellMethods=[["UPI","GooglePay"],["PhonePe"],["Bank Transfer","UPI"],["Paytm","UPI"],["GooglePay","PhonePe"]];
@@ -45,8 +45,8 @@ function P2PPage({tab,setTab,price,toast}:{tab:Tab;setTab:(t:Tab)=>void;price:nu
   const currencies=[["INR","Indian Rupee","₹"],["USD","US Dollar","$"],["AED","UAE Dirham","د"],["EUR","Euro","€"],["GBP","British Pound","£"],["AUD","Australian Dollar","$"],["CAD","Canadian Dollar","$"],["SGD","Singapore Dollar","$"],["JPY","Japanese Yen","¥"]];
   const payments=["UPI","Bank Transfer","Paytm","PhonePe","GooglePay"];
   useEffect(()=>{setRotation(0)},[tab]);
-  useEffect(()=>{const timer=setInterval(()=>setRotation(r=>r+1),300000);return()=>clearInterval(timer)},[]);
-  const list=useMemo(()=>{const names=Array.from({length:50},(_,i)=>syntheticNames[(rotation*50+i)%syntheticNames.length]);const methods=tab==="buy"?buyMethods:sellMethods;return names.map((name,i)=>({name,price:tab==="buy"?91+(i*17%39)/10:102+(i*19%31)/10,min:tab==="buy"?950+(i*137%900):10+(i*733%90)/10,max:tab==="buy"?50000+(i*23741%450000):500+(i*317%9500),available:tab==="buy"?Math.round((500+i*137%7000)*.73)/10:Math.round((300+i*173%5000)*.41)/10,methods:methods[i%methods.length],orders:105+(i*137)%1900,completion:(89+(i*37%1100)/100).toFixed(2),likes:(96+(i*17%400)/100).toFixed(2),release:(2+(i%7)*.61).toFixed(2),paytime:(3+(i%6)*.47).toFixed(2),followers:120+(i*71)%18000,trades:400+(i*113)%45000,deposit:500+(i*137)%9500,registered:240+(i*29)%1600}));},[tab,rotation]);
+  useEffect(()=>{const timer=setInterval(()=>setRotation(r=>r+1),120000);return()=>clearInterval(timer)},[]);
+  const list=useMemo(()=>{const names=getRandomSellerBatch();const methods=tab==="buy"?buyMethods:sellMethods;return names.map((name,i)=>({name,price:tab==="buy"?91+(i*17%39)/10:102+(i*19%31)/10,min:tab==="buy"?950+(i*137%900):10+(i*733%90)/10,max:tab==="buy"?50000+(i*23741%450000):500+(i*317%9500),available:tab==="buy"?Math.round((500+i*137%7000)*.73)/10:Math.round((300+i*173%5000)*.41)/10,methods:methods[i%methods.length],orders:105+(i*137)%1900,completion:(89+(i*37%1100)/100).toFixed(2),likes:(96+(i*17%400)/100).toFixed(2),release:(2+(i%7)*.61).toFixed(2),paytime:(3+(i%6)*.47).toFixed(2),followers:120+(i*71)%18000,trades:400+(i*113)%45000,deposit:500+(i*137)%9500,registered:240+(i*29)%1600}));},[tab,rotation]);
   const filtered=list.filter(m=>(applied.pay==="all"||m.methods.includes(applied.pay))&&(!applied.amount||(+applied.amount>=m.min&&+applied.amount<=m.max)));
   const openSheet=(s:"asset"|"currency"|"filter")=>{setSearch("");setSheet(s)};
   return <section className="page active p2p-binance">
