@@ -24,7 +24,8 @@ const celebrityNameBlocklist=new Set(["virat kohli","ms dhoni","mahendra singh d
 const personalDisplayNames=[...indianMale,...indianFemale].filter(name=>!celebrityNameBlocklist.has(name.toLowerCase())).slice(0,2500);
 const businessDisplayNames:string[]=[];
 for(const prefix of traderPrefixes){for(const suffix of traderSuffixes){const handle=prefix+" "+suffix;if(!businessDisplayNames.includes(handle))businessDisplayNames.push(handle);if(businessDisplayNames.length===2500)break;}if(businessDisplayNames.length===2500)break;}
-const syntheticNames=[...personalDisplayNames,...businessDisplayNames];
+// Interleave personal identities and trading brands so each visible batch contains a random mix.
+const syntheticNames=Array.from({length:5000},(_,i)=>i%2===0?personalDisplayNames[Math.floor(i/2)]:businessDisplayNames[Math.floor(i/2)]);
 if(syntheticNames.length!==5000)throw new Error("P2P display-name pool must contain exactly 5,000 names");
 for(let i=syntheticNames.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[syntheticNames[i],syntheticNames[j]]=[syntheticNames[j],syntheticNames[i]];}
 
