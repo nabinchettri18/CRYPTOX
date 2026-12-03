@@ -725,3 +725,11 @@
  .p2p-filterbar>button:not(.p2p-filter-icon){font-size:12px!important;gap:4px!important}
  .p2p-filterbar .p2p-new-user{font-size:11px!important}
 }
+
+
+/* Compact P2P merchant profile metadata: followers stay visible without the sample-data banner */
+.p2p-profile-meta-row{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;margin-top:15px}
+.p2p-profile-meta-row .p2p-merchant-level{margin:0;font-size:12px;line-height:1.5}
+.p2p-profile-meta-row .p2p-merchant-level span{color:#777;margin:0 4px}
+.p2p-followers-count{display:inline-flex;align-items:center;gap:5px;padding:6px 10px;border:1px solid #303030;border-radius:999px;background:#191919;color:#e8e8e8;font-size:12px;font-weight:600;white-space:nowrap}
+.p2p-demo-label{display:inline-block;margin-top:9px;color:#8c8c8c;font-size:10px;letter-spacing:.2px}
