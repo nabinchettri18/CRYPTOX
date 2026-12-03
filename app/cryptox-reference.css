@@ -635,3 +635,6 @@
 .p2p-filterbar button:first-child{gap:6px!important;min-width:0!important}
 .p2p-blue-tick{width:20px!important;height:20px!important;flex:0 0 20px!important;margin-left:2px!important;vertical-align:middle}
 .p2p-blue-tick svg{width:20px!important;height:20px!important;display:block!important;filter:drop-shadow(0 1px 1px rgba(0,0,0,.35))}
+
+
+.p2p-blue-tick img{width:20px!important;height:20px!important;display:block!important;object-fit:contain!important;filter:drop-shadow(0 1px 1px rgba(0,0,0,.35))}
