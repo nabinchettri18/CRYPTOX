@@ -1,5 +1,5 @@
 "use client";
-import { useState } from "react";
+import { useEffect, useMemo, useState } from "react";
 import Link from "next/link";
 import { createSupabaseBrowserClient } from "@/lib/supabase/client";
 import { getPublicAuthError } from "@/lib/auth-errors";
@@ -18,7 +18,31 @@ export default function LoginPage() {
   const [secret, setSecret] = useState("");
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState("");
-  const supabase = createSupabaseBrowserClient();
+  const supabase = useMemo(() => createSupabaseBrowserClient(), []);
+
+  useEffect(() => {
+    if (new URLSearchParams(window.location.search).get("oauth") !== "success") return;
+    window.history.replaceState({}, "", "/login");
+    let active = true;
+    setBusy(true);
+    (async () => {
+      const { data: factors, error: factorsError } = await supabase.auth.mfa.listFactors();
+      if (factorsError) throw factorsError;
+      const verified = factors.totp.find((factor) => factor.status === "verified");
+      if (verified) {
+        const { data, error: challengeError } = await supabase.auth.mfa.challenge({ factorId: verified.id });
+        if (challengeError) throw challengeError;
+        if (active) { setFactorId(verified.id); setChallengeId(data.id); setStage("challenge"); }
+      } else {
+        const { data, error: enrollError } = await supabase.auth.mfa.enroll({ factorType: "totp", friendlyName: "CryptoX Authenticator" });
+        if (enrollError) throw enrollError;
+        if (active) { setFactorId(data.id); setQr(data.totp.qr_code); setSecret(data.totp.secret); setStage("enroll"); }
+      }
+    })().catch((err) => {
+      if (active) setError(getPublicAuthError(err, "Google sign-in succeeded, but security verification could not start."));
+    }).finally(() => { if (active) setBusy(false); });
+    return () => { active = false; };
+  }, [supabase]);
 
   async function signInWithGoogle() {
     setBusy(true);
