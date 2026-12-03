@@ -508,3 +508,22 @@
 .p2p-profile-tabs button.active{border-color:#f0b90b}
 .p2p-profile-sheet{background:#1e2329}
 .p2p-profile-avatar{border-color:#1e2329}
+
+
+/* P2P listing cards and merchant profile surfaces use the same CryptoX palette */
+.p2p-binance-ad{
+  background:#2b3139;
+  border:1px solid #363d47;
+  border-radius:14px;
+  margin:12px 14px;
+  padding:18px 16px 20px;
+}
+.p2p-binance-ad + .p2p-binance-ad{margin-top:12px}
+.p2p-profile-sheet{background:#2b3139}
+.p2p-profile-cover{background:linear-gradient(135deg,#f0b90b,#c99400)}
+.p2p-profile-content{background:#2b3139}
+.p2p-profile-tabs{border-color:#414a56}
+.p2p-profile-info div{border-bottom:1px solid #363d47}
+.p2p-sample-note{border-color:#414a56}
+.p2p-choice{border-bottom:1px solid #363d47}
+.p2p-filter-form{background:#2b3139}
