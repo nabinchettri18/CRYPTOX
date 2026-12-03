@@ -17,12 +17,15 @@ function makeGroupNames(group:{male:string[];female:string[];surnames:string[]},
 const maleTargets=[2200,700,400,250,450],femaleTargets=[400,175,100,50,275];
 const indianMale=nameGroups.flatMap((g,i)=>makeGroupNames(g,"male",maleTargets[i]));
 const indianFemale=nameGroups.flatMap((g,i)=>makeGroupNames(g,"female",femaleTargets[i]));
-// Fictional P2P merchant handles: culturally matched Indian-style personal names plus trading descriptors.
-const traderSuffixes=["Traders","Trading","Trade","Exchange","Capital","Markets","Crypto","Digital","Ventures","Investments","P2P","Desk","Finance","Solutions","Network","Assets","Holdings","Partners","Group","Services","Merchant","Liquidity","Broker","Bullion","Wallet","Connect","Xchange","Spot","Hub","World","India","Global","Express","Pro","Prime","Direct","Fast Trade","King Traders","Empire Traders","Crypto Traders","Market Makers","Trade House","Coin Traders","Asset Desk","Capital House","Digital Assets","Trust Exchange","Wealth Traders","Swift Exchange","Royal Markets","Elite Traders"];
+// Mixed fictional P2P display names: independent trader handles and separate Indian personal names.
+const traderPrefixes=["Fast","King","Empire","Prime","Royal","Alpha","Apex","Nova","Elite","Trust","Swift","Golden","Crown","Metro","Capital","Vertex","Zenith","Pioneer","Global","United","Pro","Star","Eagle","Falcon","Tiger","Lion","Phoenix","Orbit","Summit","Everest","Rapid","Flash","Smart","Secure","Fortune","Diamond","Silver","Platinum","Classic","Dynamic","Direct","Ultra","Mega","Supreme","Ace","Max","Master","Noble","Victory","Horizon"];
+const traderSuffixes=["Trade","Traders","Trading","Exchange","Capital","Markets","Crypto","Digital","Ventures","Investments","P2P","Desk","Finance","Solutions","Network","Assets","Holdings","Partners","Group","Services","Merchant","Liquidity","Broker","Bullion","Wallet","Connect","Xchange","Spot","Hub","World","India","Global","Express","Pro","Prime","Direct","Fast Trade","King Traders","Empire Traders","Crypto Traders","Market Makers","Trade House","Coin Traders","Asset Desk","Capital House","Digital Assets","Trust Exchange","Wealth Traders","Swift Exchange","Royal Markets","Elite Traders"];
 const celebrityNameBlocklist=new Set(["virat kohli","ms dhoni","mahendra singh dhoni","sachin tendulkar","rohit sharma","rahul dravid","sourav ganguly","amitabh bachchan","shah rukh khan","salman khan","aamir khan","akshay kumar","ranbir kapoor","ranveer singh","deepika padukone","alia bhatt","priyanka chopra","narendra modi","ar rahman","a r rahman"]);
-const baseIndianNames=[...indianMale,...indianFemale].filter(name=>!celebrityNameBlocklist.has(name.toLowerCase()));
-const syntheticNames=baseIndianNames.map((name,i)=>name+" "+traderSuffixes[i%traderSuffixes.length]);
-if(syntheticNames.length!==5000)throw new Error("Merchant handle pool must contain exactly 5,000 names");
+const personalDisplayNames=[...indianMale,...indianFemale].filter(name=>!celebrityNameBlocklist.has(name.toLowerCase())).slice(0,2500);
+const businessDisplayNames:string[]=[];
+for(const prefix of traderPrefixes){for(const suffix of traderSuffixes){const handle=prefix+" "+suffix;if(!businessDisplayNames.includes(handle))businessDisplayNames.push(handle);if(businessDisplayNames.length===2500)break;}if(businessDisplayNames.length===2500)break;}
+const syntheticNames=[...personalDisplayNames,...businessDisplayNames];
+if(syntheticNames.length!==5000)throw new Error("P2P display-name pool must contain exactly 5,000 names");
 for(let i=syntheticNames.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[syntheticNames[i],syntheticNames[j]]=[syntheticNames[j],syntheticNames[i]];}
 
 const buyMethods=[["UPI","Paytm"],["Bank Transfer"],["UPI","PhonePe"],["Bank Transfer","UPI"],["UPI","Paytm","PhonePe"]];
