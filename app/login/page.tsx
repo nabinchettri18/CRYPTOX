@@ -109,10 +109,7 @@ export default function LoginPage() {
         </form>
 
         <small>
-          {mode === "login" ? "New to CryptoX? " : "Already registered? "}
-          <button className="text-button" type="button" onClick={() => { setMode(mode === "login" ? "signup" : "login"); setError(""); }}>
-            {mode === "login" ? "Create account" : "Sign in"}
-          </button>
+          New to CryptoX? <Link className="text-button" href="/signup">Create account</Link>
         </small>
         {error && <p className="auth-error" role="alert">{error}</p>}
         <small className="security-note">Use a strong, unique password and never share your sign-in details.</small>
