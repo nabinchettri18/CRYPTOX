@@ -733,3 +733,50 @@
 .p2p-profile-meta-row .p2p-merchant-level span{color:#777;margin:0 4px}
 .p2p-followers-count{display:inline-flex;align-items:center;gap:5px;padding:6px 10px;border:1px solid #303030;border-radius:999px;background:#191919;color:#e8e8e8;font-size:12px;font-weight:600;white-space:nowrap}
 .p2p-demo-label{display:inline-block;margin-top:9px;color:#8c8c8c;font-size:10px;letter-spacing:.2px}
+
+
+/* Refined compact selectors for USDT, Amount and Payment */
+.p2p-filterbar .p2p-select-trigger{
+  min-width:0!important;
+  min-height:42px!important;
+  height:42px!important;
+  padding:0 9px!important;
+  display:inline-flex!important;
+  align-items:center!important;
+  justify-content:center!important;
+  gap:7px!important;
+  flex:0 1 auto!important;
+  border:1px solid #292929!important;
+  border-radius:10px!important;
+  background:#101010!important;
+  color:#f2f2f2!important;
+  font-size:13px!important;
+  font-weight:550!important;
+  letter-spacing:0!important;
+  line-height:1!important;
+  white-space:nowrap!important;
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.025)!important;
+  transition:border-color .15s ease,background .15s ease!important;
+}
+.p2p-filterbar .p2p-select-trigger:active,
+.p2p-filterbar .p2p-select-trigger:focus-visible{
+  outline:none!important;
+  border-color:#777!important;
+  background:#181818!important;
+}
+.p2p-filterbar .p2p-asset-trigger{padding-left:8px!important;padding-right:9px!important}
+.p2p-filterbar .p2p-asset-trigger .p2p-inline-asset{
+  width:21px!important;height:21px!important;min-width:21px!important;max-width:21px!important;
+  flex:0 0 21px!important;margin:0!important;object-fit:contain!important
+}
+.p2p-filterbar .p2p-trigger-chevron{
+  width:13px!important;height:13px!important;flex:0 0 13px!important;
+  color:#9da3aa!important;margin-left:1px!important
+}
+.p2p-filterbar .p2p-new-user{margin:0 1px!important}
+@media(max-width:390px){
+  .p2p-filterbar{gap:5px!important;padding-left:10px!important;padding-right:10px!important}
+  .p2p-filterbar .p2p-select-trigger{height:40px!important;min-height:40px!important;padding:0 7px!important;gap:5px!important;font-size:12px!important;border-radius:9px!important}
+  .p2p-filterbar .p2p-asset-trigger .p2p-inline-asset{width:19px!important;height:19px!important;min-width:19px!important;max-width:19px!important;flex-basis:19px!important}
+  .p2p-filterbar .p2p-trigger-chevron{width:11px!important;height:11px!important;flex-basis:11px!important}
+}
