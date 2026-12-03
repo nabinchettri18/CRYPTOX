@@ -99,7 +99,7 @@ export default function Dashboard() {
           {loading ? <div className="dashboard-loading"><div className="loading-dot" /> Verifying secure account session…</div> : (
             <>
               {section === "overview" && <>
-                <div className="dashboard-heading-row"><div><span className="eyebrow">ACCOUNT OVERVIEW</span><h1>Welcome back</h1><p>Here’s your CryptoX workspace at a glance.</p></div><span className="status"><i /> Demo environment</span></div>
+                <div className="dashboard-heading-row"><div><span className="eyebrow">ACCOUNT OVERVIEW</span><h1>Welcome back</h1><p>Here’s your CryptoX workspace at a glance.</p></div></div>
                 <div className="dashboard-stat-grid">
                   <article className="dashboard-stat-card"><span>Wallet balance</span><strong>—</strong><small>Not connected</small><div className="stat-card-symbol">◇</div></article>
                   <article className="dashboard-stat-card"><span>Open orders</span><strong>—</strong><small>Trading is not enabled</small><div className="stat-card-symbol">▤</div></article>
