@@ -299,7 +299,7 @@
     .merchant-cell{display:flex;align-items:center;gap:8px}
     .merchant-info .name{font-weight:600;font-size:13px;display:flex;align-items:center;gap:4px}
     .verified-badge{display:inline-flex;align-items:center;justify-content:center;width:13px;height:13px;background:var(--yellow);color:#000;border-radius:50%;font-size:8px;font-weight:900}
-    .seller-meta-check{display:inline-flex;align-items:center;justify-content:center;width:19px;height:19px;flex:0 0 19px;background:#2787f5;color:#fff;clip-path:polygon(50% 0%,61% 10%,75% 4%,82% 18%,96% 18%,96% 34%,100% 50%,91% 62%,96% 76%,82% 82%,82% 96%,66% 96%,50% 100%,38% 91%,24% 96%,18% 82%,4% 82%,4% 66%,0% 50%,9% 38%,4% 24%,18% 18%,18% 4%,34% 4%);line-height:1}.seller-meta-check span{display:block;font-size:13px;font-weight:900;line-height:1;transform:translateY(-.5px)}
+    .seller-meta-check{display:inline-block;width:19px;height:19px;flex:0 0 19px;object-fit:contain;vertical-align:middle}
     .merchant-info .meta{font-size:10px;color:var(--text2);margin-top:2px;display:flex;gap:8px}
     .ad-price{text-align:right}
     .ad-price .price{font-size:18px;font-weight:800;letter-spacing:-.3px}
