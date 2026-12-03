@@ -480,3 +480,31 @@
 .p2p-profile-tabs{display:flex;gap:26px;border-bottom:1px solid #394452;margin:26px -18px 0;padding:0 18px}.p2p-profile-tabs button{padding:12px 0;color:#aab3bf;font-size:14px}.p2p-profile-tabs button.active{color:#fff;border-bottom:3px solid #f5d33a}
 .p2p-profile-info{padding:14px 0}.p2p-profile-info div{display:flex;justify-content:space-between;gap:16px;padding:10px 0;font-size:13px}.p2p-profile-info span{color:#9ba5b2}.p2p-profile-info b{text-align:right;font-weight:600}.p2p-sample-note{font-size:10px;color:#8792a0;border-top:1px solid #394452;padding-top:12px}
 @media(min-width:700px){.p2p-binance{max-width:900px;margin:0 auto;padding:0 18px 24px}.p2p-sheet{border-radius:22px;margin-bottom:20px}.p2p-sheet-backdrop{align-items:center}}
+
+
+/* CryptoX P2P palette: graphite surfaces, CryptoX gold accents, Binance-style green actions */
+.p2p-binance{--p2p-bg:#1e2329;--p2p-panel:#2b3139;--p2p-line:#363d47;background:var(--p2p-bg);color:#eaecef}
+.p2p-market-tabs{background:#1e2329;color:#848e9c}
+.p2p-market-tabs b{color:#f0b90b}
+.p2p-controls{padding-top:18px}
+.p2p-buy-switch{background:#2b3139}
+.p2p-buy-switch button.active{background:#f0b90b;color:#1e2329}
+.p2p-fiat{border-color:#5e6673;background:#2b3139;color:#eaecef}
+.p2p-filterbar{border-color:#363d47;background:#1e2329}
+.p2p-filterbar button{color:#eaecef}
+.p2p-binance-ad{border-color:#363d47;background:#1e2329}
+.p2p-seller-avatar{background:#eaecef;color:#1e2329}
+.p2p-merchant-medal{background:#4b5563;color:#f0b90b}
+.p2p-large-price{color:#eaecef}
+.p2p-ad-side button{background:#0ecb81;color:#10251e}
+.p2p-sheet{background:#1e2329;color:#eaecef}
+.p2p-sheet-handle{background:#5e6673}
+.p2p-sheet-head button{color:#f0b90b}
+.p2p-search,.p2p-filter-form input,.p2p-filter-form select{background:#2b3139;border-color:#414a56;color:#eaecef}
+.p2p-choice-icon{background:#2b3139;color:#f0b90b}
+.p2p-apply{background:#f0b90b;color:#1e2329}
+.p2p-profile-cover{background:linear-gradient(135deg,#f0b90b,#c99400)}
+.p2p-follow{background:#f0b90b;color:#1e2329}
+.p2p-profile-tabs button.active{border-color:#f0b90b}
+.p2p-profile-sheet{background:#1e2329}
+.p2p-profile-avatar{border-color:#1e2329}
