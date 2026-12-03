@@ -663,3 +663,14 @@
 .p2p-controls .p2p-fiat:active{border-color:#f5c518!important;background:#171717!important}
 .p2p-large-price.is-sell{color:#f6465d!important}
 .p2p-large-price.is-sell small{color:#f6465d!important}
+
+
+/* Dedicated Binance-like amount and payment selector sheets */
+.p2p-payment-options{display:flex;flex-direction:column;gap:9px;padding:8px 0 18px}
+.p2p-payment-options button{width:100%;min-height:52px;padding:0 16px;border:1px solid #303030;border-radius:12px;background:#171717;color:#ededed;text-align:left;font-size:15px;display:flex;align-items:center;justify-content:space-between}
+.p2p-payment-options button.selected{border-color:#f5c518;background:rgba(245,197,24,.09);color:#f5c518}
+.p2p-filter-form label{display:flex;flex-direction:column;gap:10px}
+.p2p-filter-form input{width:100%;min-height:50px;box-sizing:border-box;border:1px solid #3a3a3a;border-radius:11px;background:#191919;color:#fff;padding:0 14px;font-size:16px;outline:none}
+.p2p-filter-form input:focus{border-color:#f5c518}
+.p2p-filter-form .p2p-sheet-caption{margin:12px 0 18px}
+.p2p-filterbar>button:not(.p2p-filter-icon){padding:0 2px;min-height:42px;gap:6px}
