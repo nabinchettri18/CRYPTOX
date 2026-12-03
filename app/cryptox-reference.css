@@ -527,3 +527,54 @@
 .p2p-sample-note{border-color:#414a56}
 .p2p-choice{border-bottom:1px solid #363d47}
 .p2p-filter-form{background:#2b3139}
+
+
+/* Final CryptoX brand skin: preserve black/yellow/green identity; keep Binance-style P2P interactions */
+.p2p-binance{
+  --p2p-bg:#000000;
+  --p2p-panel:#111111;
+  --p2p-line:#2b2b2b;
+  background:#000!important;
+  color:#f5f5f5!important;
+}
+.p2p-market-tabs{background:#000!important;color:#929292}
+.p2p-market-tabs b{color:#f5c518!important}
+.p2p-controls{background:#000}
+.p2p-buy-switch{background:#111!important;border:1px solid #303030}
+.p2p-buy-switch button.active{background:#08c784!important;color:#fff!important}
+.p2p-buy-switch button{color:#929292}
+.p2p-fiat{background:#111!important;border-color:#303030!important;color:#f5f5f5!important}
+.p2p-filterbar{background:#000!important;border-color:#292929!important}
+.p2p-filterbar button{color:#ededed!important}
+.p2p-binance-ad{
+  background:#111!important;
+  border:1px solid #292929!important;
+  border-radius:18px!important;
+  color:#f5f5f5!important;
+  margin:12px 14px!important;
+  padding:18px 16px 20px!important;
+}
+.p2p-seller-avatar{background:#f5c518!important;color:#080808!important}
+.p2p-seller-name{color:#fff!important}
+.p2p-merchant-medal{background:#292929!important;color:#f5c518!important}
+.p2p-seller-stats,.p2p-limits,.p2p-ad-side{color:#929292!important}
+.p2p-large-price{color:#08c784!important}
+.p2p-large-price small,.p2p-limits b{color:#f0f0f0!important}
+.p2p-ad-side button{background:#08c784!important;color:#fff!important}
+.p2p-sheet,.p2p-profile-sheet,.p2p-profile-content{background:#111!important;color:#f5f5f5!important}
+.p2p-sheet-handle{background:#555!important}
+.p2p-sheet-head button{color:#f5c518!important}
+.p2p-search,.p2p-filter-form input,.p2p-filter-form select{background:#1a1a1a!important;border-color:#303030!important;color:#f5f5f5!important}
+.p2p-choice{color:#f5f5f5!important;border-color:#292929!important}
+.p2p-choice-icon{background:#f5c518!important;color:#111!important}
+.p2p-apply{background:#f5c518!important;color:#080808!important}
+.p2p-reset{color:#c8c8c8!important}
+.p2p-profile-cover{background:linear-gradient(135deg,#f5c518,#dcae00)!important}
+.p2p-profile-avatar{background:#f5c518!important;color:#080808!important;border-color:#111!important}
+.p2p-follow{background:#f5c518!important;color:#080808!important}
+.p2p-profile-tabs{border-color:#303030!important}
+.p2p-profile-tabs button.active{border-color:#f5c518!important;color:#f5c518!important}
+.p2p-profile-info div{border-color:#292929!important}
+.p2p-profile-info span,.p2p-last-seen{color:#929292!important}
+.p2p-profile-info b,.p2p-merchant-level,.p2p-profile-verified{color:#f0f0f0!important}
+.p2p-sample-note{border-color:#303030!important;color:#777!important}
