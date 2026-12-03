@@ -445,3 +445,38 @@
 .auth-header-actions{gap:0;}
 .auth-header-actions .btn{min-height:36px;padding:7px 13px;font-size:12px;}
 @media(max-width:480px){.top-header{padding-left:12px;padding-right:12px;gap:8px}.brand{gap:7px;min-width:0}.brand-icon{width:34px;height:34px;flex:0 0 34px}.brand-name{font-size:17px;white-space:nowrap}.header-right{gap:7px;flex:0 0 auto}.auth-header-actions .btn{padding:7px 11px;font-size:12px}}
+
+
+/* P2P marketplace layout inspired by the supplied reference screens */
+.p2p-binance{--p2p-bg:#1e2632;--p2p-panel:#252e3a;--p2p-line:#303a47;background:var(--p2p-bg);margin:-14px;padding:0 0 18px;min-height:calc(100vh - 120px);color:#eef1f5}
+.p2p-market-tabs{height:58px;display:flex;align-items:center;gap:20px;padding:0 18px;white-space:nowrap;overflow:auto;background:var(--p2p-bg);font-size:14px;color:#929ba8}
+.p2p-market-tabs button{font-size:26px;color:#dce1e8}.p2p-market-tabs b{font-size:15px;color:#fff}
+.p2p-kyc-notice{margin:14px 18px 18px;width:calc(100% - 36px);background:#332000;color:#f4e6c7;text-align:left;border-radius:5px;padding:16px;font-size:13px}.p2p-kyc-notice span{float:right}
+.p2p-controls{display:flex;justify-content:space-between;align-items:center;padding:0 18px 14px}
+.p2p-buy-switch{display:flex;background:#293341;border-radius:28px;padding:3px}.p2p-buy-switch button{padding:9px 20px;border-radius:24px;color:#aab2bf;font-size:14px}.p2p-buy-switch button.active{background:#f1f3f7;color:#1e2632;font-weight:700}
+.p2p-fiat{border:1px solid #aab2bf;border-radius:9px;padding:9px 14px;color:#e6eaf0;font-size:14px}
+.p2p-filterbar{height:48px;border-bottom:1px solid #35404d;display:flex;align-items:center;justify-content:space-between;gap:8px;padding:0 18px;overflow:auto;white-space:nowrap}
+.p2p-filterbar button{font-size:13px;color:#e2e6ec;display:flex;align-items:center;gap:6px}.p2p-filterbar .p2p-filter-icon{font-size:20px}
+.coin-dot{display:inline-flex;width:19px;height:19px;border-radius:50%;align-items:center;justify-content:center;background:#24a985;color:white;font-size:13px}
+.p2p-ad-list{padding:0}.p2p-binance-ad{padding:18px 18px 20px;border-bottom:1px solid #303a47;background:transparent}
+.p2p-seller{display:flex;align-items:center;gap:8px;max-width:100%;text-align:left}.p2p-seller-avatar{width:28px;height:28px;border-radius:50%;background:#edf0f4;color:#27313e;display:inline-flex;align-items:center;justify-content:center;font-size:14px;flex-shrink:0}
+.p2p-seller-name{font-size:14px;color:#e7eaf0;overflow:hidden;text-overflow:ellipsis}.p2p-merchant-medal{width:21px;height:21px;border-radius:50%;background:#b48b62;color:#f7dfc7;display:inline-flex;align-items:center;justify-content:center;font-size:13px}
+.p2p-seller-stats{display:flex;gap:9px;align-items:center;color:#9da6b3;font-size:11px;margin-top:9px;white-space:nowrap}
+.p2p-ad-price-row{display:flex;align-items:flex-end;justify-content:space-between;gap:12px;margin-top:17px}
+.p2p-large-price{font-size:27px;font-weight:750;letter-spacing:-.5px;color:#f2f4f8;white-space:nowrap}.p2p-large-price small{font-size:12px;font-weight:400;color:#aab2bd}
+.p2p-limits{font-size:11px;color:#aab2bd;margin-top:7px}.p2p-limits b{font-weight:500;color:#f0f2f5}
+.p2p-ad-side{display:flex;flex-direction:column;align-items:flex-end;gap:7px;color:#b5bdc8;font-size:12px;min-width:116px}.p2p-ad-side small{color:#8f99a7}.p2p-ad-side button{background:#2ebd8f;color:#fff;font-weight:700;border-radius:5px;padding:10px 24px;font-size:14px;min-width:112px;margin-top:5px}
+.p2p-sheet-backdrop{position:fixed;inset:0;z-index:10020;background:rgba(0,0,0,.68);display:flex;align-items:flex-end;justify-content:center}
+.p2p-sheet{width:100%;max-width:560px;max-height:88dvh;overflow:auto;background:#1e2632;border-radius:22px 22px 0 0;padding:10px 18px max(24px,env(safe-area-inset-bottom));color:#edf0f5;box-shadow:0 -12px 40px rgba(0,0,0,.35)}
+.p2p-sheet-handle{width:44px;height:5px;border-radius:6px;background:#657080;margin:0 auto 18px}
+.p2p-sheet-head{display:flex;justify-content:space-between;align-items:center;margin-bottom:18px}.p2p-sheet-head h2{font-size:19px;font-weight:700}.p2p-sheet-head button{color:#f3cd35;font-size:14px}
+.p2p-search{width:100%;border:0;border-radius:9px;background:#2a3442;color:#f4f6fa;padding:13px 15px;margin-bottom:18px;outline:none}.p2p-search::placeholder{color:#929dab}
+.p2p-sheet-caption{font-size:13px;color:#929dab;margin:12px 0}
+.p2p-choice{display:flex;align-items:center;gap:13px;width:100%;text-align:left;padding:13px 0;color:#f2f4f8}.p2p-choice-icon{width:42px;height:42px;border-radius:50%;background:#2c3947;display:flex;align-items:center;justify-content:center;font-size:22px;color:#f5ce35}.p2p-choice b{display:block;font-size:16px;font-weight:600}.p2p-choice small{display:block;color:#929dab;font-size:12px;margin-top:3px}
+.p2p-filter-form{display:grid;gap:15px}.p2p-filter-form label{font-size:13px;color:#aeb7c4;display:grid;gap:8px}.p2p-filter-form input,.p2p-filter-form select{background:#2a3442;border:1px solid #394554;border-radius:9px;padding:13px;color:#fff;width:100%;outline:none}.p2p-apply{background:#f5d33a;color:#15191f;border-radius:9px;padding:14px;font-weight:750}.p2p-reset{color:#c4ccd6;padding:9px}
+.p2p-profile-sheet{padding:0 0 max(24px,env(safe-area-inset-bottom))}.p2p-profile-cover{height:150px;background:linear-gradient(135deg,#fbdc42,#d6a91b);display:flex;justify-content:space-between;align-items:flex-start;padding:22px;color:#10151c;font-size:22px}.p2p-profile-content{padding:0 18px;position:relative}.p2p-profile-avatar{width:64px;height:64px;border-radius:50%;background:#edf0f4;color:#27313e;display:flex;align-items:center;justify-content:center;font-size:27px;font-weight:700;border:3px solid #1e2632;margin-top:-32px;position:relative}
+.p2p-follow{position:absolute;right:18px;top:12px;background:#f5d33a;color:#161a20;border-radius:8px;padding:10px 16px;font-weight:700}
+.p2p-profile-content h2{font-size:21px;margin-top:20px}.p2p-last-seen{font-size:12px;color:#929dab;margin-top:8px}.p2p-merchant-level,.p2p-profile-verified{font-size:12px;color:#d1d7df;margin-top:17px}
+.p2p-profile-tabs{display:flex;gap:26px;border-bottom:1px solid #394452;margin:26px -18px 0;padding:0 18px}.p2p-profile-tabs button{padding:12px 0;color:#aab3bf;font-size:14px}.p2p-profile-tabs button.active{color:#fff;border-bottom:3px solid #f5d33a}
+.p2p-profile-info{padding:14px 0}.p2p-profile-info div{display:flex;justify-content:space-between;gap:16px;padding:10px 0;font-size:13px}.p2p-profile-info span{color:#9ba5b2}.p2p-profile-info b{text-align:right;font-weight:600}.p2p-sample-note{font-size:10px;color:#8792a0;border-top:1px solid #394452;padding-top:12px}
+@media(min-width:700px){.p2p-binance{max-width:900px;margin:0 auto;padding:0 18px 24px}.p2p-sheet{border-radius:22px;margin-bottom:20px}.p2p-sheet-backdrop{align-items:center}}
