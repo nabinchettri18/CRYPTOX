@@ -299,6 +299,7 @@
     .merchant-cell{display:flex;align-items:center;gap:8px}
     .merchant-info .name{font-weight:600;font-size:13px;display:flex;align-items:center;gap:4px}
     .verified-badge{display:inline-flex;align-items:center;justify-content:center;width:13px;height:13px;background:var(--yellow);color:#000;border-radius:50%;font-size:8px;font-weight:900}
+    .seller-meta-check{display:inline-flex;align-items:center;justify-content:center;width:14px;height:14px;flex:0 0 14px;border-radius:50%;background:#1877f2;color:#fff;font-size:10px;font-weight:900;line-height:1}
     .merchant-info .meta{font-size:10px;color:var(--text2);margin-top:2px;display:flex;gap:8px}
     .ad-price{text-align:right}
     .ad-price .price{font-size:18px;font-weight:800;letter-spacing:-.3px}
