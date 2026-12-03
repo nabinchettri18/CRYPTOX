@@ -12,7 +12,7 @@ const indianSurnames=["Sharma","Gupta","Verma","Mehta","Krishna","Patel","Singh"
 const foreignMale=["Liam","Noah","Oliver","Elijah","James","William","Benjamin","Lucas","Henry","Alexander","Mason","Ethan","Daniel","Jacob","Logan","Jackson","Sebastian","Jack","Aiden","Owen","Samuel","Leo","Gabriel","Julian"];
 const foreignFemale=["Olivia","Emma","Charlotte","Amelia","Sophia","Isabella"];
 const foreignSurnames=["Smith","Johnson","Brown","Taylor","Anderson","Thomas","Jackson","White","Harris","Martin","Thompson","Garcia","Martinez","Robinson","Clark","Lewis","Walker","Hall","Allen","Young","King","Wright","Scott","Green","Baker","Adams","Nelson","Hill","Campbell","Mitchell","Carter","Roberts","Phillips","Evans","Turner","Parker","Collins","Edwards","Stewart","Morris","Rogers","Reed","Cook","Morgan","Bell","Murphy","Bailey","Rivera","Cooper","Richardson"];
-function makeSyntheticNames(first:string[],last:string[],count:number){const out:string[]=[];for(const a of first)for(const b of last){out.push(a+b);if(out.length===count)return out;}if(out.length<count)throw new Error("Not enough unique synthetic name combinations");return out;}
+function makeSyntheticNames(first:string[],last:string[],count:number){const out:string[]=[];for(const a of first)for(const b of last){out.push(a+" "+b);if(out.length===count)return out;}if(out.length<count)throw new Error("Not enough unique synthetic name combinations");return out;}
 const syntheticNames=[...makeSyntheticNames(indianMale,indianSurnames,2800),...makeSyntheticNames(indianFemale,indianSurnames,700),...makeSyntheticNames(foreignMale,foreignSurnames,1200),...makeSyntheticNames(foreignFemale,foreignSurnames,300)];
 // Shuffle once so nationalities and genders are distributed throughout each 50-profile batch.
 for(let i=syntheticNames.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[syntheticNames[i],syntheticNames[j]]=[syntheticNames[j],syntheticNames[i]];}
@@ -65,7 +65,7 @@ function P2PPage({tab,setTab,price,toast}:{tab:Tab;setTab:(t:Tab)=>void;price:nu
     </div>
     {filtered.map(m=><article className="ad-card" key={m.name} onClick={()=>toast("Trading is currently unavailable. No order was created.")}>
       <div className="ad-top">
-        <div className="merchant-cell"><div className="avatar md">{m.name[0]}</div><div className="merchant-info"><div className="name">{m.name} <span className="seller-meta-check" aria-label="Verified-style checkmark" title="Profile check">✓</span></div></div></div>
+        <div className="merchant-cell"><div className="avatar md">{m.name[0]}</div><div className="merchant-info"><div className="name">{m.name} <span className="seller-meta-check" aria-label="Decorative profile badge" title="Profile badge"><span>✓</span></span></div></div></div>
         <div className="ad-price"><div className={"price "+(tab==="buy"?"green":"red")}>₹{fmt(m.price)}</div><div className="unit">per {crypto}</div><div className={"tag "+(tab==="buy"?"b":"s")}>{tab==="buy"?"▼":"▲"} {((m.price/price-1)*100).toFixed(2)}%</div></div>
       </div>
       <div className="ad-details"><div className="ad-limit"><div>Available: <b>{fmt(m.available)} {crypto}</b></div><div>Limit: <b>{tab==="buy"?"₹"+fmt(m.min)+" – ₹"+fmt(m.max):fmt(m.min)+" – "+fmt(m.max)+" USDT"}</b></div><div className="pay-badges">{m.methods.map(x=><span className="pay-badge" key={x}>{x}</span>)}</div></div><button className={"order-btn "+tab} onClick={e=>{e.stopPropagation();toast("Trading is currently unavailable. No order was created.");}}>{tab==="buy"?"Buy":"Sell"}</button></div>
