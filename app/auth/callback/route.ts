@@ -17,7 +17,7 @@ export async function GET(request: NextRequest) {
     return NextResponse.redirect(new URL("/login?error=auth_configuration_missing", requestUrl.origin));
   }
 
-  let response = NextResponse.redirect(redirectUrl);
+  const response = NextResponse.redirect(redirectUrl);
   const supabase = createServerClient(supabaseUrl, supabaseKey, {
     cookies: {
       getAll() {
