@@ -414,7 +414,6 @@
   
     .cryptox-preview-banner{position:relative;z-index:850;background:#201b08;border-bottom:1px solid #6b581c;color:#f4d66a;padding:8px 12px;text-align:center;font-size:10px;font-weight:700;letter-spacing:.3px}
     .cryptox-preview-banner span{color:#d7c27a;font-weight:500}
-    .demo-label{font-size:9px;color:#f4d66a;border:1px solid #6b581c;background:#201b08;border-radius:20px;padding:3px 7px;margin-left:6px}
     .preview-disabled{opacity:.6;cursor:not-allowed!important}
 
 
