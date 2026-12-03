@@ -26,22 +26,15 @@ export async function GET(request: NextRequest) {
       getAll() {
         return request.cookies.getAll();
       },
-      setAll(cookiesToSet, headers) {
+      setAll(cookiesToSet) {
         cookiesToSet.forEach(({ name, value, options }) => {
           response.cookies.set(name, value, options);
         });
-        if (headers) {
-          Object.entries(headers).forEach(([name, value]) => response.headers.set(name, value));
-        }
       },
     },
   });
 
   const { error } = await supabase.auth.exchangeCodeForSession(code);
-
-  // Allow the SSR client's deferred SIGNED_IN notification to finish writing
-  // the session cookies before the serverless route returns its response.
-  await new Promise((resolve) => setTimeout(resolve, 0));
 
   if (error) {
     console.error("[auth/callback] Supabase code exchange failed:", {
