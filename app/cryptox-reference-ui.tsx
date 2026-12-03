@@ -24,8 +24,7 @@ const baseIndianNames=[...indianMale,...indianFemale].filter(name=>!celebrityNam
 const syntheticNames=baseIndianNames.map((name,i)=>name+" "+traderSuffixes[i%traderSuffixes.length]);
 if(syntheticNames.length!==5000)throw new Error("Merchant handle pool must contain exactly 5,000 names");
 for(let i=syntheticNames.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[syntheticNames[i],syntheticNames[j]]=[syntheticNames[j],syntheticNames[i]];}
-throw new Error("Merchant handle pool must contain exactly 5,000 names");
-for(let i=syntheticNames.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[syntheticNames[i],syntheticNames[j]]=[syntheticNames[j],syntheticNames[i]];}
+
 const buyMethods=[["UPI","Paytm"],["Bank Transfer"],["UPI","PhonePe"],["Bank Transfer","UPI"],["UPI","Paytm","PhonePe"]];
 const sellMethods=[["UPI","GooglePay"],["PhonePe"],["Bank Transfer","UPI"],["Paytm","UPI"],["GooglePay","PhonePe"]];
 const nav=[{id:"p2p" as Page,label:"P2P"},{id:"markets" as Page,label:"Markets"},{id:"wallet" as Page,label:"Wallet"},{id:"orders" as Page,label:"Orders"},{id:"profile" as Page,label:"Profile"}];
