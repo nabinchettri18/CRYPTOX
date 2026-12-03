@@ -1,5 +1,5 @@
 "use client";
-import { useMemo, useState } from "react";
+import { useState } from "react";
 import Link from "next/link";
 import { createSupabaseBrowserClient } from "@/lib/supabase/client";
 import { getPublicAuthError } from "@/lib/auth-errors";
@@ -11,12 +11,14 @@ export default function LoginPage() {
   const [password, setPassword] = useState("");
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState("");
-  const supabase = useMemo(() => createSupabaseBrowserClient(), []);
 
   async function signInWithGoogle() {
     setBusy(true);
     setError("");
     try {
+      // Create the client only after an explicit user action. This prevents
+      // missing preview environment variables from crashing static prerendering.
+      const supabase = createSupabaseBrowserClient();
       const { error: oauthError } = await supabase.auth.signInWithOAuth({
         provider: "google",
         options: {
@@ -26,7 +28,7 @@ export default function LoginPage() {
       });
       if (oauthError) throw oauthError;
     } catch (err) {
-      setError(getPublicAuthError(err, "Google sign-in could not be started. Please try again."));
+      setError(getPublicAuthError(err, "Google sign-in could not be started. Check the Supabase configuration and try again."));
       setBusy(false);
     }
   }
@@ -36,6 +38,7 @@ export default function LoginPage() {
     setBusy(true);
     setError("");
     try {
+      const supabase = createSupabaseBrowserClient();
       if (mode === "signup") {
         const { data, error: signUpError } = await supabase.auth.signUp({
           email,
@@ -53,7 +56,7 @@ export default function LoginPage() {
       }
       window.location.assign("/");
     } catch (err) {
-      setError(getPublicAuthError(err, "Unable to complete sign-in. Please try again."));
+      setError(getPublicAuthError(err, "Unable to complete sign-in. Check the Supabase configuration and try again."));
     } finally {
       setBusy(false);
     }
