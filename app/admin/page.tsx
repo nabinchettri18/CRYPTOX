@@ -29,7 +29,7 @@ function prettyDate(value:unknown){if(!value)return "—";const date=new Date(St
 function shortId(value:unknown){const s=String(value??"");return s.length>18?s.slice(0,8)+"…"+s.slice(-5):s||"—"}
 export default function AdminPage(){
  const router=useRouter();const supabase=useMemo(()=>createSupabaseBrowserClient(),[]);
- const [section,setSection]=useState<Section>("Overview"),[loading,setLoading]=useState(true),[refreshing,setRefreshing]=useState(false),[denied,setDenied]=useState(false),[error,setError]=useState(""),[data,setData]=useState<Record<string,Row[]>>({}),[counts,setCounts]=useState<Record<string,number>>({});
+ const [section,setSection]=useState<Section>("Overview"),[menuOpen,setMenuOpen]=useState(false),[loading,setLoading]=useState(true),[refreshing,setRefreshing]=useState(false),[denied,setDenied]=useState(false),[error,setError]=useState(""),[data,setData]=useState<Record<string,Row[]>>({}),[counts,setCounts]=useState<Record<string,number>>({});
  const [payment,setPayment]=useState(emptyPayment),[saving,setSaving]=useState<"upi"|"usdt"|null>(null),[saved,setSaved]=useState(""),[adminEmail,setAdminEmail]=useState("");
  const load=useCallback(async(showRefresh=false)=>{
   if(showRefresh)setRefreshing(true);setError("");
@@ -69,14 +69,16 @@ export default function AdminPage(){
  const statItems=[{label:"Users",value:counts.Users||0,icon:"♙",detail:"Registered accounts"},{label:"Deposits",value:counts.Deposits||0,icon:"⇧",detail:"Payment requests"},{label:"P2P Orders",value:counts["P2P Orders"]||0,icon:"⇄",detail:"Trade records"},{label:"Merchant Offers",value:counts["Merchant Offers"]||0,icon:"▤",detail:"Marketplace ads"},{label:"Audit Log",value:counts["Audit Log"]||0,icon:"≡",detail:"Recorded actions"}];
  const pendingDeposits=(data.Deposits||[]).filter(row=>row.status==="pending").length;
  return <main className="admin-console">
-  <aside className="admin-sidebar">
+  {menuOpen&&<button className="admin-drawer-backdrop" aria-label="Close navigation" onClick={()=>setMenuOpen(false)}/>}
+  <aside className={"admin-sidebar"+(menuOpen?" mobile-open":"")}>
+   <button className="admin-drawer-close" aria-label="Close menu" onClick={()=>setMenuOpen(false)}>×</button>
    <Link href="/" className="admin-brand"><span>₿</span><span className="admin-brand-name">CryptoX</span></Link>
    <div className="admin-nav-label">WORKSPACE</div>
-   <nav aria-label="Admin navigation">{sections.map(item=><button key={item.name} onClick={()=>{setSection(item.name);setSaved("")}} className={section===item.name?"selected":""} aria-current={section===item.name?"page":undefined}><b>{item.icon}</b><span>{item.name}</span>{item.name==="Deposits"&&pendingDeposits>0&&<em>{pendingDeposits}</em>}</button>)}</nav>
+   <nav aria-label="Admin navigation">{sections.map(item=><button key={item.name} onClick={()=>{setSection(item.name);setSaved("");setMenuOpen(false)}} className={section===item.name?"selected":""} aria-current={section===item.name?"page":undefined}><b>{item.icon}</b><span>{item.name}</span>{item.name==="Deposits"&&pendingDeposits>0&&<em>{pendingDeposits}</em>}</button>)}</nav>
    <div className="admin-sidebar-foot"><div className="admin-session"><i className="admin-live-dot"/>Secure admin session</div><span className="admin-email">{adminEmail}</span><button onClick={signOut}>Sign out <span>↗</span></button></div>
   </aside>
   <section className="admin-workspace">
-   <header className="admin-top"><div><small>CRYPTOX / ADMIN</small><strong>{section}</strong></div><div className="admin-top-actions"><span className="admin-role"><i/>ADMINISTRATOR</span><button className="admin-refresh" onClick={()=>void load(true)} disabled={refreshing}>{refreshing?"Refreshing…":"↻ Refresh"}</button></div></header>
+   <header className="admin-top"><button className="admin-menu-trigger" aria-label="Open navigation menu" aria-expanded={menuOpen} onClick={()=>setMenuOpen(true)}><span/><span/><span/></button><div><small>CRYPTOX / ADMIN</small><strong>{section}</strong></div><div className="admin-top-actions"><span className="admin-role"><i/>ADMINISTRATOR</span><button className="admin-refresh" onClick={()=>void load(true)} disabled={refreshing}>{refreshing?"Refreshing…":"↻ Refresh"}</button></div></header>
    <div className="admin-content">
     <div className="admin-title"><div><span className="admin-eyebrow">CONTROL CENTER</span><h1>{section==="Overview"?"Platform overview":section}</h1><p>{section==="Overview"?"Monitor accounts, deposits and exchange activity.":sections.find(item=>item.name===section)?.hint+" across your CryptoX platform."}</p></div>{section!=="Overview"&&<span className="admin-section-count">{section==="Payment Settings"?"LIVE CONFIGURATION":(counts[section]??0)+" RECORDS"}</span>}</div>
     {error&&<div className="admin-error" role="alert"><b>Could not complete the request</b><span>{error}</span></div>}
