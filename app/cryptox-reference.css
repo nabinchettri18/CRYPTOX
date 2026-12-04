@@ -875,3 +875,35 @@
   color:#aeb4bd!important;
   border:0!important;
 }
+
+/* Horizontal amount slider in the P2P amount sheet */
+.p2p-sheet .p2p-amount-slider-form{padding-top:8px!important}
+.p2p-amount-readout{
+  display:flex!important;align-items:center!important;justify-content:space-between!important;
+  gap:12px!important;margin:4px 0 24px!important;color:#aeb4bd!important;font-size:14px!important
+}
+.p2p-amount-readout strong{
+  color:#f5c518!important;font-size:20px!important;font-weight:700!important;
+  font-variant-numeric:tabular-nums!important
+}
+.p2p-sheet .p2p-amount-range{
+  display:block!important;width:100%!important;height:7px!important;min-height:7px!important;
+  margin:0!important;padding:0!important;border:0!important;border-radius:999px!important;
+  outline:none!important;appearance:none!important;-webkit-appearance:none!important;
+  background:linear-gradient(90deg,#f5c518 0%,#f5c518 0%,#383838 0%,#383838 100%)!important;
+  accent-color:#f5c518!important;cursor:pointer!important
+}
+.p2p-sheet .p2p-amount-range::-webkit-slider-thumb{
+  appearance:none!important;-webkit-appearance:none!important;width:23px!important;height:23px!important;
+  border:3px solid #111!important;border-radius:50%!important;background:#f5c518!important;
+  box-shadow:0 0 0 1px #f5c518!important
+}
+.p2p-sheet .p2p-amount-range::-moz-range-thumb{
+  width:18px!important;height:18px!important;border:3px solid #111!important;
+  border-radius:50%!important;background:#f5c518!important;box-shadow:0 0 0 1px #f5c518!important
+}
+.p2p-amount-range-labels{
+  display:flex!important;justify-content:space-between!important;margin-top:12px!important;
+  color:#858b94!important;font-size:12px!important
+}
+.p2p-sheet .p2p-amount-slider-form .p2p-sheet-caption{margin:24px 0!important}
