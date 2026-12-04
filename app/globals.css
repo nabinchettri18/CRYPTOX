@@ -181,3 +181,62 @@
  .admin-payment-card-head h2{font-size:16px}
  .admin-payment-foot>span{line-height:1.4}
 }
+
+
+/* Admin mobile layout fixes */
+.admin-brand>span.admin-brand-name{
+  display:inline-block!important;
+  width:auto!important;
+  height:auto!important;
+  min-width:0!important;
+  flex:0 1 auto!important;
+  padding:0!important;
+  background:transparent!important;
+  color:#f7f7f7!important;
+  border-radius:0!important;
+  line-height:1.15;
+  white-space:nowrap;
+}
+.admin-top .admin-top-actions{
+  display:flex!important;
+  flex-direction:row!important;
+  align-items:center!important;
+  justify-content:flex-end;
+  flex-wrap:nowrap;
+  min-width:0;
+}
+@media(max-width:600px){
+  .admin-sidebar{padding:12px 14px 10px}
+  .admin-brand{display:flex;align-items:center;gap:10px;width:auto;margin:0 0 12px}
+  .admin-brand>span:first-child{display:grid;flex:0 0 36px;width:36px;height:36px}
+  .admin-brand>span.admin-brand-name{display:inline-block!important;font-size:21px!important}
+  .admin-sidebar nav{
+    display:flex!important;
+    flex-wrap:nowrap;
+    gap:7px;
+    overflow-x:auto;
+    overflow-y:hidden;
+    margin:0 -2px;
+    padding:2px 2px 8px;
+    scrollbar-width:none;
+    -webkit-overflow-scrolling:touch;
+  }
+  .admin-sidebar nav::-webkit-scrollbar{display:none}
+  .admin-sidebar nav button{
+    flex:0 0 auto;
+    min-height:40px;
+    padding:9px 12px;
+    white-space:nowrap;
+    font-size:11px;
+  }
+  .admin-top{min-height:62px;height:auto;padding:9px 13px;gap:8px}
+  .admin-top>div:first-child{min-width:0}
+  .admin-top strong{max-width:145px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+  .admin-top .admin-top-actions{gap:6px}
+  .admin-role{padding:6px 8px;font-size:8px}
+  .admin-refresh{padding:8px 9px;font-size:10px}
+  .admin-content{padding:19px 13px 26px}
+  .admin-title{align-items:flex-start}
+  .admin-title>div{min-width:0}
+  .admin-section-count{max-width:130px;overflow:hidden;text-overflow:ellipsis}
+}
