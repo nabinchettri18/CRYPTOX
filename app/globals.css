@@ -465,3 +465,105 @@
     backdrop-filter:blur(3px)!important;
   }
 }
+
+
+/* CryptoX admin visual system — aligned with the customer exchange UI */
+.admin-console{
+  --admin-bg:#000000;
+  --admin-panel:#111111;
+  --admin-panel-2:#1a1a1a;
+  --admin-line:#2a2a2a;
+  --admin-muted:#888888;
+  --admin-yellow:#fcd535;
+  background:#000!important;
+  color:#fff!important;
+  font-family:Inter,Arial,sans-serif!important;
+}
+.admin-sidebar{
+  background:#090909!important;
+  border-color:#2a2a2a!important;
+}
+.admin-brand,.admin-brand-name{font-family:Inter,Arial,sans-serif!important}
+.admin-nav-label,.admin-top small,.admin-eyebrow,.admin-card-kicker{
+  color:#888!important;
+}
+.admin-sidebar nav button{color:#999!important}
+.admin-sidebar nav button b{color:#888!important}
+.admin-sidebar nav button:hover{background:#1a1a1a!important;color:#fff!important}
+.admin-sidebar nav button.selected{
+  background:rgba(252,213,53,.10)!important;
+  border-color:rgba(252,213,53,.22)!important;
+  color:#fcd535!important;
+  box-shadow:inset 2px 0 #fcd535!important;
+}
+.admin-sidebar nav button.selected b{color:#fcd535!important}
+.admin-top{background:#090909!important;border-color:#2a2a2a!important}
+.admin-top strong,.admin-title h1,.admin-welcome h2{color:#fff!important}
+.admin-role{
+  border-color:#554718!important;
+  background:#211d0c!important;
+  color:#fcd535!important;
+}
+.admin-refresh,.admin-table-heading>button{
+  border-color:#333!important;
+  background:#1a1a1a!important;
+  color:#eee!important;
+}
+.admin-welcome{
+  border-color:#4a401b!important;
+  background:radial-gradient(ellipse at 85% 15%,rgba(252,213,53,.12),transparent 45%),linear-gradient(120deg,#17150c,#111 65%)!important;
+}
+.admin-welcome p,.admin-title p{color:#888!important}
+.admin-welcome-mark,.admin-stat-top i,.admin-method-icon{
+  border-color:#51451a!important;
+  background:#29220b!important;
+  color:#fcd535!important;
+}
+.admin-stat,.admin-table-card{
+  border-color:#2a2a2a!important;
+  background:linear-gradient(145deg,#141414,#101010)!important;
+}
+.admin-stat:hover{border-color:#66551c!important;background:#181818!important}
+.admin-stat-top,.admin-stat small{color:#999!important}
+.admin-stat strong{color:#fff!important}
+.admin-table-wrap{border-color:#2a2a2a!important}
+.admin-table-wrap th{background:#1a1a1a!important;color:#888!important}
+.admin-table-wrap td{color:#ddd!important;border-color:#222!important}
+.admin-table-wrap tbody tr:hover{background:#1a1a1a!important}
+.admin-payment-intro{
+  border-color:#3a3218!important;
+  background:#14120b!important;
+}
+.admin-payment-intro b{color:#fcd535!important}
+.admin-payment-card-head{border-color:#2a2a2a!important}
+.admin-payment-card input:not([type=checkbox]),
+.admin-payment-card textarea,.admin-payment-card select{
+  border-color:#333!important;
+  background:#0a0a0a!important;
+  color:#fff!important;
+}
+.admin-payment-card input:focus,.admin-payment-card textarea:focus,
+.admin-payment-card select:focus{border-color:#fcd535!important;box-shadow:0 0 0 3px rgba(252,213,53,.08)!important}
+.admin-switch input:checked+span{background:#4a3b0e!important;border-color:#a4872d!important}
+.admin-switch input:checked+span:after{background:#fcd535!important}
+.admin-save{
+  background:linear-gradient(135deg,#fcd535,#f0b90b)!important;
+  color:#080808!important;
+}
+.admin-status.status-pending{border-color:#554718!important;background:#211d0c!important;color:#fcd535!important}
+.admin-safe-note{
+  border-color:#554718!important;background:#191609!important;color:#d6c27a!important;
+}
+.admin-safe-note b{color:#fcd535!important}
+.admin-saved{border-color:#24563f!important;background:#10251b!important;color:#8ce5b2!important}
+.admin-footer{border-color:#2a2a2a!important;color:#666!important}
+.admin-payment-foot{border-color:#2a2a2a!important}
+.admin-section-count{border-color:#333!important;color:#aaa!important}
+.admin-menu-trigger{background:#151515!important;border-color:#333!important}
+.admin-menu-trigger span{background:#fcd535!important}
+@media(max-width:600px){
+ .admin-sidebar{background:#090909!important;border-right-color:#333!important}
+ .admin-sidebar nav button{background:#111!important;border-color:#2a2a2a!important;color:#aaa!important}
+ .admin-sidebar nav button.selected{background:rgba(252,213,53,.10)!important;border-color:rgba(252,213,53,.3)!important;color:#fcd535!important}
+ .admin-drawer-close{background:#1a1a1a!important;border-color:#333!important;color:#fff!important}
+}
