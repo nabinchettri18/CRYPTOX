@@ -57,7 +57,7 @@ export default function AdminPage(){
   setSaving(id);setSaved("");setError("");
   const user=(await supabase.auth.getUser()).data.user;
   const config=payment[id];
-  const payload=id==="upi"?{id,enabled:config.enabled,upi_id:config.upi_id.trim(),upi_name:config.upi_name.trim(),minimum_amount:Number(config.minimum_amount)||100,updated_by:user?.id}:{id,enabled:config.enabled,wallet_address:config.wallet_address.trim(),network:config.network,minimum_amount:Number(config.minimum_amount)||1,updated_by:user?.id};
+  const payload:Row=id==="upi"?{id,enabled:config.enabled,upi_id:config.upi_id.trim(),upi_name:config.upi_name.trim(),minimum_amount:Number(config.minimum_amount)||100,updated_by:user?.id}:{id,enabled:config.enabled,wallet_address:config.wallet_address.trim(),network:config.network,minimum_amount:Number(config.minimum_amount)||1,updated_by:user?.id};
   if(id==="upi"&&config.enabled&&(!payload.upi_id||!payload.upi_name)){setError("Add the UPI ID and account name before enabling UPI deposits.");setSaving(null);return}
   if(id==="usdt"&&config.enabled&&!payload.wallet_address){setError("Add the USDT receiving address before enabling deposits.");setSaving(null);return}
   const {error:saveError}=await supabase.from("deposit_payment_settings").upsert(payload);
