@@ -5,7 +5,7 @@ import { useRouter } from "next/navigation";
 import { createSupabaseBrowserClient } from "@/lib/supabase/client";
 
 type Section = "Overview" | "Users" | "Deposits" | "P2P Orders" | "Merchant Offers" | "Payment Settings" | "Settings" | "Audit Log";
-type Row = Record<string, any>;
+type Row = Record<string, unknown>;
 type PaymentConfig = { enabled:boolean; upi_id:string; upi_name:string; minimum_amount:number|string; wallet_address:string; network:string };
 const sections: {name:Section;icon:string;hint:string}[] = [
  {name:"Overview",icon:"◫",hint:"Platform summary"},{name:"Users",icon:"♙",hint:"Account records"},
@@ -39,7 +39,7 @@ export default function AdminPage(){
   setAdminEmail(user.email||"");
   const {data:paymentRows,error:paymentError}=await supabase.from("deposit_payment_settings").select("*");
   if(paymentError)setError(paymentError.message);
-  if(paymentRows){const next:any={upi:{...emptyPayment.upi},usdt:{...emptyPayment.usdt}};for(const row of paymentRows)if(row.id==="upi"||row.id==="usdt")next[row.id]={...next[row.id],...row};setPayment(next)}
+  if(paymentRows){const next:{upi:PaymentConfig;usdt:PaymentConfig}={upi:{...emptyPayment.upi},usdt:{...emptyPayment.usdt}};for(const row of paymentRows)if(row.id==="upi"||row.id==="usdt")next[row.id]={...next[row.id],...row};setPayment(next)}
   const results=await Promise.all(Object.entries(tables).map(async([label,table])=>{
    const {data:rows,error:readError}=await supabase.from(table).select("*").order("created_at",{ascending:false}).limit(60);
    const {count}=await supabase.from(table).select("id",{count:"exact",head:true});
@@ -63,7 +63,7 @@ export default function AdminPage(){
   const {error:saveError}=await supabase.from("deposit_payment_settings").upsert(payload);
   setSaving(null);if(saveError)setError(saveError.message);else setSaved(id==="upi"?"UPI payment settings saved.":"USDT payment settings saved.");
  }
- const updatePayment=(id:"upi"|"usdt",key:keyof PaymentConfig,value:any)=>setPayment(prev=>({...prev,[id]:{...prev[id],[key]:value}}));
+ const updatePayment=<K extends keyof PaymentConfig>(id:"upi"|"usdt",key:K,value:PaymentConfig[K])=>setPayment(prev=>({...prev,[id]:{...prev[id],[key]:value}}));
  if(loading)return <main className="admin-loading"><span className="admin-loader"/>Loading CryptoX Admin…</main>;
  if(denied)return <main className="admin-loading"><section className="admin-denied"><span className="admin-eyebrow">ACCESS CONTROL</span><h1>Admin access required</h1><p>This account does not have the server-assigned administrator role.</p><button onClick={signOut}>Sign out</button></section></main>;
  const statItems=[{label:"Users",value:counts.Users||0,icon:"♙",detail:"Registered accounts"},{label:"Deposits",value:counts.Deposits||0,icon:"⇧",detail:"Payment requests"},{label:"P2P Orders",value:counts["P2P Orders"]||0,icon:"⇄",detail:"Trade records"},{label:"Merchant Offers",value:counts["Merchant Offers"]||0,icon:"▤",detail:"Marketplace ads"},{label:"Audit Log",value:counts["Audit Log"]||0,icon:"≡",detail:"Recorded actions"}];
