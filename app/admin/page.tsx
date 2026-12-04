@@ -39,7 +39,7 @@ export default function AdminPage(){
   setAdminEmail(user.email||"");
   const {data:paymentRows,error:paymentError}=await supabase.from("deposit_payment_settings").select("*");
   if(paymentError)setError(paymentError.message);
-  if(paymentRows){const next:{upi:PaymentConfig;usdt:PaymentConfig}={upi:{...emptyPayment.upi},usdt:{...emptyPayment.usdt}};for(const row of paymentRows)if(row.id==="upi"||row.id==="usdt")next[row.id]={...next[row.id],...row};setPayment(next)}
+  if(paymentRows){const next:{upi:PaymentConfig;usdt:PaymentConfig}={upi:{...emptyPayment.upi},usdt:{...emptyPayment.usdt}};for(const row of paymentRows){if(row.id==="upi")next.upi={...next.upi,...row};else if(row.id==="usdt")next.usdt={...next.usdt,...row};}setPayment(next)}
   const results=await Promise.all(Object.entries(tables).map(async([label,table])=>{
    const {data:rows,error:readError}=await supabase.from(table).select("*").order("created_at",{ascending:false}).limit(60);
    const {count}=await supabase.from(table).select("id",{count:"exact",head:true});
