@@ -100,6 +100,6 @@ export default function AdminPage(){
 }
 function DataTable({rows,cols}:{rows:Row[];cols:string[]}){
  if(!rows.length)return <div className="admin-empty"><span>⌁</span><b>No records yet</b><small>New platform activity will appear here.</small></div>;
- const label=(key:string)=>key.replaceAll("_"," ").replace(/w/g,c=>c.toUpperCase());
+ const label=(key:string)=>key.split("_").map(part=>part.charAt(0).toUpperCase()+part.slice(1)).join(" ");
  return <div className="admin-table-wrap"><table><thead><tr>{cols.map(c=><th key={c}>{label(c)}</th>)}</tr></thead><tbody>{rows.map((row,i)=><tr key={String(row.id??i)}>{cols.map(c=><td key={c}>{c==="proof_url"&&row[c]?<a className="admin-proof-link" href={String(row[c])} target="_blank" rel="noreferrer">View proof ↗</a>:c==="created_at"?prettyDate(row[c]):c==="id"||c.endsWith("_id")?shortId(row[c]):c==="status"?<span className={"admin-status status-"+String(row[c]||"unknown").toLowerCase()}>{String(row[c]||"unknown")}</span>:row[c]===null||row[c]===undefined||row[c]===""?"—":String(row[c]).length>42?String(row[c]).slice(0,39)+"…":String(row[c])}</td>)}</tr>)}</tbody></table></div>;
 }
