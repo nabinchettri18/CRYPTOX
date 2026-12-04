@@ -921,3 +921,29 @@
 
 /* Make the P2P profile back control easier to see and tap */
 .p2p-profile-cover>button{width:44px;height:44px;display:flex;align-items:center;justify-content:center;border-radius:50%;background:rgba(0,0,0,.12);color:#10151c;font-size:34px;line-height:1;font-weight:500;padding:0;margin:-8px 0 0 -8px;cursor:pointer;}
+
+
+/* Standard clean horizontal amount slider */
+.p2p-sheet .p2p-amount-range{
+  height:4px!important;min-height:4px!important;
+  margin:12px 0!important;padding:0!important;
+  border:0!important;border-radius:999px!important;
+  background:#555!important;accent-color:#f5c518!important;
+  appearance:none!important;-webkit-appearance:none!important;
+}
+.p2p-sheet .p2p-amount-range::-webkit-slider-runnable-track{
+  height:4px!important;border:0!important;border-radius:999px!important;background:#555!important;
+}
+.p2p-sheet .p2p-amount-range::-webkit-slider-thumb{
+  appearance:none!important;-webkit-appearance:none!important;
+  width:18px!important;height:18px!important;margin-top:-7px!important;
+  border:0!important;border-radius:50%!important;background:#f5c518!important;
+  box-shadow:none!important;
+}
+.p2p-sheet .p2p-amount-range::-moz-range-track{
+  height:4px!important;border:0!important;border-radius:999px!important;background:#555!important;
+}
+.p2p-sheet .p2p-amount-range::-moz-range-thumb{
+  width:18px!important;height:18px!important;border:0!important;
+  border-radius:50%!important;background:#f5c518!important;box-shadow:none!important;
+}
