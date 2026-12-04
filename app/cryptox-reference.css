@@ -969,3 +969,56 @@
 .proof-file-details small{color:#0ecb81;font-size:10px}
 .proof-file-preview>button{width:32px;height:32px;flex:0 0 32px;border:1px solid #4a3030;border-radius:9px;background:#211313;color:#ff7777;font-size:21px}
 #deposit-proof-file:focus-visible+.proof-upload-drop{outline:2px solid var(--yellow);outline-offset:3px}
+
+
+/* Deposit QR copy controls and polished proof upload */
+.deposit-copy-row{display:flex;align-items:stretch;gap:8px;width:100%;max-width:100%;margin:2px 0}
+.deposit-copy-row code{display:block;flex:1;min-width:0;overflow-wrap:anywhere;word-break:break-all;padding:11px 12px;border:1px solid #3b351e;border-radius:10px;background:#11100b;color:var(--yellow);font-size:12px;line-height:1.5;text-align:left}
+.deposit-copy-button{flex:0 0 auto;min-width:76px;padding:0 13px;border:1px solid #6a581c;border-radius:10px;background:#28210c;color:var(--yellow);font-size:12px;font-weight:800;transition:background .18s,border-color .18s}
+.deposit-copy-button:active{transform:scale(.97);background:#3a2e0b}
+.proof-upload-section{padding:13px;border:1px solid #303030;border-radius:14px;background:linear-gradient(145deg,#141414,#0d0d0d);gap:12px}
+.proof-upload-heading{align-items:flex-start;display:grid;gap:5px}
+.proof-upload-heading>span{font-size:13px;font-weight:800;color:#f2f2f2}
+.proof-upload-heading small{font-size:11px;line-height:1.5;color:#888}
+.proof-file-input{display:none!important}
+.proof-upload-drop{
+  min-height:104px!important;
+  justify-content:flex-start!important;
+  border:1.5px dashed #5a4a1c!important;
+  border-radius:12px!important;
+  padding:15px!important;
+  background:linear-gradient(135deg,rgba(252,213,53,.08),rgba(252,213,53,.015))!important;
+}
+.proof-upload-drop:hover,.proof-upload-drop:focus-visible{
+  border-color:#fcd535!important;
+  background:rgba(252,213,53,.09)!important;
+  outline:2px solid rgba(252,213,53,.2)!important;
+  outline-offset:2px!important;
+}
+.proof-upload-icon{
+  width:46px!important;height:46px!important;flex-basis:46px!important;
+  border-radius:13px!important;background:#2b240d!important;
+  color:#fcd535!important;font-size:25px!important;
+}
+.proof-upload-copy b{font-size:13px!important}
+.proof-upload-copy small{font-size:11px!important;line-height:1.45!important}
+.proof-upload-action{
+  padding:9px 12px!important;border-radius:9px!important;
+  background:#fcd535!important;color:#080808!important;font-size:11px!important;
+}
+.proof-file-preview{
+  padding:10px!important;border-color:#4b411e!important;
+  background:#17150e!important;border-radius:12px!important;
+}
+.proof-file-preview>img{width:68px!important;height:68px!important;flex-basis:68px!important;object-fit:cover!important}
+.proof-file-details b{font-size:11px!important}
+.proof-file-details small{color:#0ecb81!important;font-size:10px!important}
+.proof-file-preview>button{width:34px!important;height:34px!important;flex-basis:34px!important}
+@media(max-width:420px){
+ .deposit-copy-row{gap:6px}
+ .deposit-copy-row code{font-size:10px;padding:10px 8px}
+ .deposit-copy-button{min-width:68px;padding:0 9px}
+ .proof-upload-section{padding:11px}
+ .proof-upload-drop{padding:12px!important;gap:9px!important}
+ .proof-upload-action{padding:8px!important}
+}
