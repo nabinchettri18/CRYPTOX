@@ -907,3 +907,9 @@
   color:#858b94!important;font-size:12px!important
 }
 .p2p-sheet .p2p-amount-slider-form .p2p-sheet-caption{margin:24px 0!important}
+
+
+/* Hide sample-data disclaimers in the P2P merchant profile */
+.p2p-profile-content .p2p-demo-label,
+.p2p-profile-content .p2p-sample-note,
+.p2p-profile-content .p2p-profile-disclaimer{display:none!important}
