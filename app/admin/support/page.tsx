@@ -2,6 +2,7 @@
 
 import { useCallback, useEffect, useMemo, useState, type FormEvent } from "react";
 import { useRouter } from "next/navigation";
+import Link from "next/link";
 import { createSupabaseBrowserClient } from "@/lib/supabase/client";
 
 type Conversation = { id:string; user_id:string; subject:string; category:string; status:string; created_at:string; updated_at:string; last_message_at:string };
@@ -85,11 +86,11 @@ export default function AdminSupportPage(){
   if(loading)return <main className="admin-loading">Loading support inbox…</main>;
   return <main className="admin-console admin-support-console">
     <aside className="admin-sidebar">
-      <a href="/" className="admin-brand"><span>₿</span><span className="admin-brand-name">CryptoX</span></a>
+      <Link href="/" className="admin-brand"><span>₿</span><span className="admin-brand-name">CryptoX</span></Link>
       <div className="admin-nav-label">WORKSPACE</div>
       <nav aria-label="Admin navigation">
-        <a href="/admin" className="admin-support-back">← Admin dashboard</a>
-        <a href="/admin/support" className="selected">▣ <span>Support Inbox</span></a>
+        <Link href="/admin" className="admin-support-back">← Admin dashboard</Link>
+        <Link href="/admin/support" className="selected">▣ <span>Support Inbox</span></Link>
       </nav>
       <div className="admin-sidebar-foot"><div className="admin-session"><i className="admin-live-dot"/>Secure admin session</div><button onClick={async()=>{await supabase.auth.signOut();router.replace("/admin/login")}}>Sign out ↗</button></div>
     </aside>
