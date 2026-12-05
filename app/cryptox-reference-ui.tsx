@@ -95,6 +95,79 @@ function SupportPage({toast}:{toast:(s:string,t?:"info"|"error"|"success")=>void
 function SettingsPage({toast}:{toast:(s:string,t?:"info"|"error"|"success")=>void}){return <section className="page active"><div className="page-header"><h1 className="page-title">Settings <small>Preferences</small></h1></div><div className="card"><div className="info-row"><span className="lbl">Account</span><span className="val">Guest</span></div><div className="info-row"><span className="lbl">Security</span><span className="val">Not configured</span></div><button className="btn btn-outline" onClick={()=>toast("Settings are currently read-only.","info")}>Manage settings</button></div></section>}
 function NavIcon({id}:{id:Page}){const paths:Record<string,React.ReactNode>={p2p:<><path d="M4 8h15"/><path d="m15 4 4 4-4 4"/><path d="M20 16H5"/><path d="m9 12-4 4 4 4"/></>,markets:<><path d="M4 19V5"/><path d="M4 19h17"/><path d="m7 15 4-4 3 2 5-6"/><circle cx="19" cy="7" r="1"/></>,wallet:<><rect x="3" y="6" width="18" height="14" rx="3"/><path d="M3 9h18"/><path d="M16 14h2"/></>,orders:<><rect x="5" y="3" width="14" height="18" rx="2"/><path d="M8 8h8M8 12h8M8 16h5"/></>,profile:<><circle cx="12" cy="8" r="4"/><path d="M5 21a7 7 0 0 1 14 0"/></>};return <svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round">{paths[id]}</svg>}
 function BottomNav({page,go}:{page:Page;go:(p:Page)=>void}){return <nav className="bottom-nav">{nav.map(x=><button key={x.id} className={"bnav-item "+(page===x.id?"active":"")} onClick={()=>go(x.id)}><span className="bnav-icon"><NavIcon id={x.id}/></span><span>{x.label}</span></button>)}</nav>}
-function ChatWidget({toast}:{toast:(s:string,t?:"info"|"error"|"success")=>void}){const [open,setOpen]=useState(false);return <><div className={"chat-widget "+(open?"open":"")}><button className="chat-toggle" onClick={()=>setOpen(!open)}>💬</button>{open&&<div className="chat-panel"><div className="chat-head">CryptoX Support <button onClick={()=>setOpen(false)}>×</button></div><div className="chat-body">Support is not connected.</div><div className="chat-input"><input placeholder="Message" onKeyDown={e=>{if(e.key==="Enter")toast("Support is not connected.")}}/><button onClick={()=>toast("Support is not connected.")}>➤</button></div></div>}</div></>}
+type SupportClient = ReturnType<typeof createSupabaseBrowserClient>;
+type SupportFaq = {id:string;category:string;question:string;answer:string};
+type SupportMessage = {id:string;conversation_id:string;sender_id:string|null;sender_role:string;content:string;created_at:string};
+function ChatWidget({toast,supabase,userId,email}:{toast:(s:string,t?:"info"|"error"|"success")=>void;supabase:SupportClient;userId:string;email:string}){
+ const [open,setOpen]=useState(false),[mode,setMode]=useState<"home"|"faq"|"chat">("home");
+ const [faqs,setFaqs]=useState<SupportFaq[]>([]),[category,setCategory]=useState("general"),[faqSearch,setFaqSearch]=useState(""),[selectedFaq,setSelectedFaq]=useState<SupportFaq|null>(null);
+ const [conversationId,setConversationId]=useState(""),[messages,setMessages]=useState<SupportMessage[]>([]),[draft,setDraft]=useState(""),[sending,setSending]=useState(false),[loading,setLoading]=useState(false);
+ const loadFaqs=async()=>{const {data,error}=await supabase.from("support_faqs").select("id,category,question,answer").eq("is_published",true).order("sort_order");if(error)toast("Could not load FAQs. Please try again.","error");else setFaqs((data||[]) as SupportFaq[])};
+ const loadMessages=async(id:string)=>{const {data,error}=await supabase.from("support_messages").select("id,conversation_id,sender_id,sender_role,content,created_at").eq("conversation_id",id).order("created_at",{ascending:true}).limit(200);if(!error)setMessages((data||[]) as SupportMessage[])};
+ useEffect(()=>{if(!open)return;void loadFaqs()},[open]);
+ useEffect(()=>{
+  if(!conversationId)return;
+  const channel=supabase.channel("customer-support-"+conversationId)
+   .on("postgres_changes",{event:"INSERT",schema:"public",table:"support_messages",filter:"conversation_id=eq."+conversationId},()=>void loadMessages(conversationId))
+   .subscribe();
+  return()=>{void supabase.removeChannel(channel)};
+ },[conversationId,supabase]);
+ async function startConversation(){
+  if(!userId){toast("Sign in to contact CryptoX support.","info");return}
+  setLoading(true);
+  const {data:existing}=await supabase.from("support_conversations").select("id").in("status",["open","waiting"]).eq("user_id",userId).order("last_message_at",{ascending:false}).limit(1).maybeSingle();
+  let id=existing?.id||"";
+  if(!id){const {data,error}=await supabase.from("support_conversations").insert({user_id:userId,subject:"Customer support request",category,status:"open"}).select("id").single();if(error){toast(error.message,"error");setLoading(false);return}id=data.id}
+  setConversationId(id);await loadMessages(id);setMode("chat");setLoading(false);
+ }
+ async function sendMessage(event:FormEvent){
+  event.preventDefault();const content=draft.trim();if(!content||!conversationId||!userId||sending)return;
+  setDraft("");setSending(true);
+  const {data:sessionData}=await supabase.auth.getSession();
+  const token=sessionData.session?.access_token;
+  const {error}=await supabase.from("support_messages").insert({conversation_id:conversationId,sender_id:userId,sender_role:"customer",content});
+  if(error){toast(error.message,"error");setDraft(content);setSending(false);return}
+  await loadMessages(conversationId);
+  if(token){
+   try{
+    const response=await fetch("/api/support/assistant",{method:"POST",headers:{"Content-Type":"application/json",Authorization:"Bearer "+token},body:JSON.stringify({message:content,category})});
+    const data=await response.json();
+    if(data.answer){const {error:assistantError}=await supabase.rpc("add_support_assistant_message",{p_conversation_id:conversationId,p_content:data.answer});if(assistantError)toast("Your message was sent. A support agent can reply shortly.","info")}
+    else if(data.error)toast(data.error,"info");
+   }catch{toast("Your message was sent. A support agent can reply shortly.","info")}
+  }
+  await loadMessages(conversationId);setSending(false);
+ }
+ const categories=[["general","General"],["deposit","Deposit"],["withdrawal","Withdrawal"],["p2p","P2P trading"],["orders","Orders"],["account","Account"],["security","Security"]];
+ const filteredFaqs=faqs.filter(f=>(category==="general"||f.category===category)&&(!faqSearch||f.question.toLowerCase().includes(faqSearch.toLowerCase())||f.answer.toLowerCase().includes(faqSearch.toLowerCase())));
+ return <div className={"chat-widget "+(open?"open":"")}>
+  <button className="chat-toggle" aria-label={open?"Close CryptoX Support":"Open CryptoX Support"} onClick={()=>setOpen(v=>!v)}>💬</button>
+  {open&&<div className="chat-panel">
+   <div className="chat-head"><div><b>CryptoX Support</b><small>FAQ assistant · Human support inbox</small></div><button aria-label="Close support" onClick={()=>setOpen(false)}>×</button></div>
+   {mode==="home"&&<div className="support-home">
+    <div className="support-welcome"><span className="support-bot-icon">CX</span><div><b>How can we help?</b><small>Get quick answers or start a support conversation.</small></div></div>
+    <div className="support-home-actions"><button onClick={()=>setMode("faq")}>⌕ <span>Browse FAQs</span><b>›</b></button><button onClick={()=>void startConversation()} disabled={loading}>✉ <span>{loading?"Opening…":"Chat with support"}</span><b>›</b></button></div>
+    <small className="support-secure-note">Never share your password, OTP, seed phrase or private keys.</small>
+   </div>}
+   {mode==="faq"&&<div className="support-faq-view">
+    <button className="support-back" onClick={()=>{setMode("home");setSelectedFaq(null)}}>← Back to support</button>
+    {selectedFaq?<article className="support-faq-answer"><span>{selectedFaq.category.toUpperCase()}</span><h3>{selectedFaq.question}</h3><p>{selectedFaq.answer}</p><button onClick={()=>void startConversation()}>Still need help? Chat with support →</button></article>:<>
+     <input className="support-search" value={faqSearch} onChange={e=>setFaqSearch(e.target.value)} placeholder="Search help articles…"/>
+     <div className="support-categories">{categories.map(([id,label])=><button key={id} className={category===id?"active":""} onClick={()=>setCategory(id)}>{label}</button>)}</div>
+     <div className="support-faq-list">{filteredFaqs.map(faq=><button key={faq.id} onClick={()=>setSelectedFaq(faq)}><span>{faq.question}</span><b>›</b></button>)}{filteredFaqs.length===0&&<p>No matching FAQs. Start a support conversation.</p>}</div>
+     <button className="support-contact-link" onClick={()=>void startConversation()}>Can't find an answer? Chat with support →</button>
+    </>}
+   </div>}
+   {mode==="chat"&&<><div className="support-chat-toolbar"><button onClick={()=>setMode("home")}>← Support home</button><span className="support-live-dot"/> Conversation</div>
+    <div className="chat-body support-chat-body">
+     {messages.length===0&&<div className="support-chat-empty">Send a message to start. The CryptoX assistant will try to answer, and your conversation is visible to the support team.</div>}
+     {messages.map(message=><div key={message.id} className={"support-chat-message "+(message.sender_role==="customer"?"mine":message.sender_role==="assistant"?"ai":"agent")}><span>{message.sender_role==="customer"?"You":message.sender_role==="assistant"?"CryptoX AI":"Support agent"}</span><p>{message.content}</p><time>{new Date(message.created_at).toLocaleTimeString("en-IN",{hour:"2-digit",minute:"2-digit"})}</time></div>)}
+     {sending&&<div className="support-typing">CryptoX is preparing a reply…</div>}
+    </div>
+    <form className="chat-input" onSubmit={sendMessage}><input value={draft} onChange={e=>setDraft(e.target.value)} placeholder="Write a message…" maxLength={1200} disabled={!userId||sending}/><button type="submit" disabled={!draft.trim()||sending||!userId}>➤</button></form>
+   </>}
+  </div>}
+ </div>;
+}
 function CryptoXSplash(){return <div className="cryptox-splash" aria-label="CryptoX Exchange loading"><div className="splash-floating" aria-hidden="true"><span>₿</span><span>＄</span><span>Ξ</span><span>₮</span><span>≋</span><span>₿</span><span>＄</span><span>₿</span><span>Ξ</span><span>₮</span><span>◈</span><span>＄</span><span>≋</span><span>₿</span><span>Ξ</span><span>₮</span><span>◈</span><span>＄</span><span>≋</span><span>₿</span><span>Ξ</span><span>₮</span><span>◈</span><span>＄</span><span>≋</span></div><div className="splash-center"><div className="splash-mark">₿</div><h1>CryptoX Exchange</h1><p>P2P TRADING PLATFORM</p><div className="splash-progress"><span/></div><div className="splash-status">Fetching live markets...</div></div></div>}
-export default function CryptoXReferenceUI(){const [page,setPage]=useState<Page>("p2p"),[tab,setTab]=useState<Tab>("buy"),[notice,setNotice]=useState<ToastState>(null),[showSplash,setShowSplash]=useState(true),[email,setEmail]=useState(""),[userId,setUserId]=useState("");const supabase=useMemo(()=>createSupabaseBrowserClient(),[]);const [market,setMarket]=useState({price:93.42,change:1.24,volume:58300000,high:94.8,low:91.2});const [chart,setChart]=useState<number[]>([93,93.3,93.5,93.1,93.8,94,93.6,93.9,93.4,93.7,93.2,93.5]);const toast=(message:string,type:"info"|"error"|"success"="info")=>setNotice({message,type});useEffect(()=>{let mounted=true;supabase.auth.getSession().then(({data})=>{if(mounted){setEmail(data.session?.user.email||"");setUserId(data.session?.user.id||"")}});const {data:{subscription}}=supabase.auth.onAuthStateChange((_event,session)=>{setEmail(session?.user.email||"");setUserId(session?.user.id||"")});return()=>{mounted=false;subscription.unsubscribe()}},[supabase]);const logout=async()=>{await supabase.auth.signOut();setEmail("");setUserId("");setPage("p2p");toast("You have been signed out.")};useEffect(()=>{const id=setTimeout(()=>setShowSplash(false),2400);return()=>clearTimeout(id)},[]);useEffect(()=>{const id=setInterval(()=>{setMarket(m=>({...m,price:93+Math.random()*2,change:(Math.random()-.4)*3,volume:2e7+Math.random()*8e7,high:94+Math.random(),low:91+Math.random()}));setChart(c=>[...c.slice(1),c[c.length-1]+(Math.random()-.5)*.3])},15000);return()=>clearInterval(id)},[]);useEffect(()=>{if(!notice)return;const id=setTimeout(()=>setNotice(null),3200);return()=>clearTimeout(id)},[notice]);const go=(p:Page)=>{setPage(p);window.scrollTo({top:0,behavior:"smooth"})};return <div className="cryptox-reference-root"><Header go={go} email={email} onLogout={()=>void logout()}/><Ticker price={market.price} change={market.change}/><main className="main-content">{page==="p2p"&&<P2PPage tab={tab} setTab={setTab} price={market.price} toast={toast} go={go}/>}{page==="markets"&&<MarketsPage {...market} chart={chart} go={go}/>}{page==="wallet"&&<WalletPage toast={toast} go={go} userId={userId}/>}{page==="orders"&&<OrdersPage/>}{page==="profile"&&<ProfilePage email={email} onLogout={()=>void logout()}/>}{page==="kyc"&&<KYCPage go={go}/>}{page==="support"&&<SupportPage toast={toast}/>}{page==="settings"&&<SettingsPage toast={toast}/>}</main><BottomNav page={page} go={go}/><ChatWidget toast={toast}/>{showSplash&&<CryptoXSplash/>}{notice&&<div className={"toast "+notice.type+" show"}><span className="ic">{notice.type==="success"?"✓":notice.type==="error"?"⚠":"ℹ"}</span><span>{notice.message}</span></div>}</div>}
+export default function CryptoXReferenceUI(){const [page,setPage]=useState<Page>("p2p"),[tab,setTab]=useState<Tab>("buy"),[notice,setNotice]=useState<ToastState>(null),[showSplash,setShowSplash]=useState(true),[email,setEmail]=useState(""),[userId,setUserId]=useState("");const supabase=useMemo(()=>createSupabaseBrowserClient(),[]);const [market,setMarket]=useState({price:93.42,change:1.24,volume:58300000,high:94.8,low:91.2});const [chart,setChart]=useState<number[]>([93,93.3,93.5,93.1,93.8,94,93.6,93.9,93.4,93.7,93.2,93.5]);const toast=(message:string,type:"info"|"error"|"success"="info")=>setNotice({message,type});useEffect(()=>{let mounted=true;supabase.auth.getSession().then(({data})=>{if(mounted){setEmail(data.session?.user.email||"");setUserId(data.session?.user.id||"")}});const {data:{subscription}}=supabase.auth.onAuthStateChange((_event,session)=>{setEmail(session?.user.email||"");setUserId(session?.user.id||"")});return()=>{mounted=false;subscription.unsubscribe()}},[supabase]);const logout=async()=>{await supabase.auth.signOut();setEmail("");setUserId("");setPage("p2p");toast("You have been signed out.")};useEffect(()=>{const id=setTimeout(()=>setShowSplash(false),2400);return()=>clearTimeout(id)},[]);useEffect(()=>{const id=setInterval(()=>{setMarket(m=>({...m,price:93+Math.random()*2,change:(Math.random()-.4)*3,volume:2e7+Math.random()*8e7,high:94+Math.random(),low:91+Math.random()}));setChart(c=>[...c.slice(1),c[c.length-1]+(Math.random()-.5)*.3])},15000);return()=>clearInterval(id)},[]);useEffect(()=>{if(!notice)return;const id=setTimeout(()=>setNotice(null),3200);return()=>clearTimeout(id)},[notice]);const go=(p:Page)=>{setPage(p);window.scrollTo({top:0,behavior:"smooth"})};return <div className="cryptox-reference-root"><Header go={go} email={email} onLogout={()=>void logout()}/><Ticker price={market.price} change={market.change}/><main className="main-content">{page==="p2p"&&<P2PPage tab={tab} setTab={setTab} price={market.price} toast={toast} go={go}/>}{page==="markets"&&<MarketsPage {...market} chart={chart} go={go}/>}{page==="wallet"&&<WalletPage toast={toast} go={go} userId={userId}/>}{page==="orders"&&<OrdersPage/>}{page==="profile"&&<ProfilePage email={email} onLogout={()=>void logout()}/>}{page==="kyc"&&<KYCPage go={go}/>}{page==="support"&&<SupportPage toast={toast}/>}{page==="settings"&&<SettingsPage toast={toast}/>}</main><BottomNav page={page} go={go}/><ChatWidget toast={toast} supabase={supabase} userId={userId} email={email}/>{showSplash&&<CryptoXSplash/>}{notice&&<div className={"toast "+notice.type+" show"}><span className="ic">{notice.type==="success"?"✓":notice.type==="error"?"⚠":"ℹ"}</span><span>{notice.message}</span></div>}</div>}
