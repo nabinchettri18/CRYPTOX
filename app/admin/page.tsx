@@ -74,7 +74,7 @@ export default function AdminPage(){
    <button className="admin-drawer-close" aria-label="Close menu" onClick={()=>setMenuOpen(false)}>×</button>
    <Link href="/" className="admin-brand"><span>₿</span><span className="admin-brand-name">CryptoX</span></Link>
    <div className="admin-nav-label">WORKSPACE</div>
-   <nav aria-label="Admin navigation">{sections.map(item=><button key={item.name} onClick={()=>{setSection(item.name);setSaved("");setMenuOpen(false)}} className={section===item.name?"selected":""} aria-current={section===item.name?"page":undefined}><b>{item.icon}</b><span>{item.name}</span>{item.name==="Deposits"&&pendingDeposits>0&&<em>{pendingDeposits}</em>}</button>)}</nav>
+   <nav aria-label="Admin navigation">{sections.map(item=><button key={item.name} onClick={()=>{setSection(item.name);setSaved("");setMenuOpen(false)}} className={section===item.name?"selected":""} aria-current={section===item.name?"page":undefined}><b>{item.icon}</b><span>{item.name}</span>{item.name==="Deposits"&&pendingDeposits>0&&<em>{pendingDeposits}</em>}</button>)}<Link href="/admin/support" className="admin-support-nav"><b>▣</b><span>Support Inbox</span></Link></nav>
    <div className="admin-sidebar-foot"><div className="admin-session"><i className="admin-live-dot"/>Secure admin session</div><span className="admin-email">{adminEmail}</span><button onClick={signOut}>Sign out <span>↗</span></button></div>
   </aside>
   <section className="admin-workspace">
