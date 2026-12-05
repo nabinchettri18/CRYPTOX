@@ -155,7 +155,7 @@ function ChatWidget({toast,supabase,userId,email}:{toast:(s:string,t?:"info"|"er
      <input className="support-search" value={faqSearch} onChange={e=>setFaqSearch(e.target.value)} placeholder="Search help articles…"/>
      <div className="support-categories">{categories.map(([id,label])=><button key={id} className={category===id?"active":""} onClick={()=>setCategory(id)}>{label}</button>)}</div>
      <div className="support-faq-list">{filteredFaqs.map(faq=><button key={faq.id} onClick={()=>setSelectedFaq(faq)}><span>{faq.question}</span><b>›</b></button>)}{filteredFaqs.length===0&&<p>No matching FAQs. Start a support conversation.</p>}</div>
-     <button className="support-contact-link" onClick={()=>void startConversation()}>Can't find an answer? Chat with support →</button>
+     <button className="support-contact-link" onClick={()=>void startConversation()}>Can’t find an answer? Chat with support →</button>
     </>}
    </div>}
    {mode==="chat"&&<><div className="support-chat-toolbar"><button onClick={()=>setMode("home")}>← Support home</button><span className="support-live-dot"/> Conversation</div>
