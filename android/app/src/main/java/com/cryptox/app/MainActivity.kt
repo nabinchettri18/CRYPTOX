@@ -25,14 +25,17 @@ class MainActivity : Activity() {
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
 
-        window.statusBarColor = android.graphics.Color.rgb(9, 15, 29)
-        window.navigationBarColor = android.graphics.Color.rgb(9, 15, 29)
+        // Match Android system bars to CryptoX's black app background.
+        window.statusBarColor = android.graphics.Color.BLACK
+        window.navigationBarColor = android.graphics.Color.BLACK
+        window.decorView.systemUiVisibility = 0 // white status/navigation icons on dark bars
         if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.Q) {
             window.isStatusBarContrastEnforced = false
             window.isNavigationBarContrastEnforced = false
         }
 
         val root = FrameLayout(this)
+        root.setBackgroundColor(android.graphics.Color.BLACK)
         // Android 15+ enforces edge-to-edge for apps targeting API 35.
         // Apply system-bar insets so the website never renders beneath the
         // status bar or gesture/navigation area on OnePlus and other devices.
