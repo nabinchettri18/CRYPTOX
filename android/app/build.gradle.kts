@@ -3,6 +3,11 @@ plugins {
     id("org.jetbrains.kotlin.android")
 }
 
+val signingStorePath = System.getenv("ANDROID_KEYSTORE_PATH")
+val signingStorePassword = System.getenv("ANDROID_KEYSTORE_PASSWORD")
+val signingKeyAlias = System.getenv("ANDROID_KEY_ALIAS")
+val signingKeyPassword = System.getenv("ANDROID_KEY_PASSWORD")
+
 android {
     namespace = "com.cryptox.app"
     compileSdk = 35
@@ -11,8 +16,8 @@ android {
         applicationId = "com.cryptox.app"
         minSdk = 24
         targetSdk = 35
-        versionCode = 3
-        versionName = "1.1.1"
+        versionCode = 4
+        versionName = "1.2.0"
         buildConfigField("String", "GOOGLE_WEB_CLIENT_ID", "\"295237630245-sc4qo9faopvfre45aakgslebtn62icl0.apps.googleusercontent.com\"")
     }
 
@@ -20,9 +25,21 @@ android {
         buildConfig = true
     }
 
+    signingConfigs {
+        create("release") {
+            if (!signingStorePath.isNullOrBlank()) {
+                storeFile = file(signingStorePath)
+                storePassword = signingStorePassword
+                keyAlias = signingKeyAlias
+                keyPassword = signingKeyPassword
+            }
+        }
+    }
+
     buildTypes {
         release {
             isMinifyEnabled = false
+            signingConfig = signingConfigs.getByName("release")
         }
     }
 
