@@ -1,12 +1,7 @@
-name: Build CryptoX APK
+name: Build CryptoX Production APK
 
 on:
   workflow_dispatch:
-  push:
-    branches: [android-apk]
-    paths:
-      - "android/**"
-      - ".github/workflows/build-cryptox-apk.yml"
 
 permissions:
   contents: read
@@ -32,12 +27,31 @@ jobs:
           packages: platform-tools
       - name: Install Android platform
         run: sdkmanager "platforms;android-35" "build-tools;35.0.0"
-      - name: Build debug APK
-        run: gradle -p android assembleDebug
-      - name: Upload APK
+      - name: Prepare release signing key
+        env:
+          ANDROID_KEYSTORE_BASE64: ${{ secrets.ANDROID_KEYSTORE_BASE64 }}
+        run: |
+          if [ -z "$ANDROID_KEYSTORE_BASE64" ]; then
+            echo "::error::Add the four Android signing secrets before building."
+            exit 1
+          fi
+          echo "$ANDROID_KEYSTORE_BASE64" | base64 --decode > "$RUNNER_TEMP/cryptox-release.jks"
+          test -s "$RUNNER_TEMP/cryptox-release.jks"
+      - name: Build signed release APK
+        env:
+          ANDROID_KEYSTORE_PATH: ${{ runner.temp }}/cryptox-release.jks
+          ANDROID_KEYSTORE_PASSWORD: ${{ secrets.ANDROID_KEYSTORE_PASSWORD }}
+          ANDROID_KEY_ALIAS: ${{ secrets.ANDROID_KEY_ALIAS }}
+          ANDROID_KEY_PASSWORD: ${{ secrets.ANDROID_KEY_PASSWORD }}
+        run: |
+          gradle -p android assembleRelease
+      - name: Verify APK signature
+        run: |
+          "$ANDROID_HOME/build-tools/35.0.0/apksigner" verify --verbose android/app/build/outputs/apk/release/app-release.apk
+      - name: Upload production APK
         uses: actions/upload-artifact@v4
         with:
-          name: CryptoX-debug-apk
-          path: android/app/build/outputs/apk/debug/app-debug.apk
+          name: CryptoX-production-release-apk
+          path: android/app/build/outputs/apk/release/app-release.apk
           if-no-files-found: error
-          retention-days: 15
+          retention-days: 30
