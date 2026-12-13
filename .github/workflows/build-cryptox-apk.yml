@@ -7,6 +7,9 @@ on:
       - android-apk
     paths:
       - ".github/workflows/build-cryptox-apk.yml"
+      - "android/app/**"
+      - "android/build.gradle.kts"
+      - "android/settings.gradle.kts"
 
 permissions:
   contents: read
