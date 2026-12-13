@@ -28,7 +28,7 @@ class MainActivity : Activity() {
     private lateinit var credentialManager: CredentialManager
     private var fileCallback: ValueCallback<Array<Uri>>? = null
     private val fileRequestCode = 4102
-    private val homeUrl = "https://cryprtox.vercel.app"
+    private val homeUrl = "https://www.cryptox.live"
 
     @SuppressLint("SetJavaScriptEnabled")
     override fun onCreate(savedInstanceState: Bundle?) {
@@ -95,7 +95,7 @@ class MainActivity : Activity() {
                 val scheme = uri.scheme?.lowercase() ?: return false
                 if (scheme == "http" || scheme == "https") {
                     val host = uri.host.orEmpty()
-                    if (host == "cryprtox.vercel.app" || host.endsWith(".vercel.app") ||
+                    if (host == "cryptox.live" || host == "www.cryptox.live" || host == "cryprtox.vercel.app" || host.endsWith(".vercel.app") ||
                         host == "supabase.co" || host.endsWith(".supabase.co") ||
                         host == "google.com" || host.endsWith(".google.com") ||
                         host == "gstatic.com" || host.endsWith(".gstatic.com")) return false
@@ -142,7 +142,7 @@ class MainActivity : Activity() {
         fun signInWithGoogle() {
             runOnUiThread {
                 val host = Uri.parse(webView.url.orEmpty()).host
-                if (host != "cryprtox.vercel.app") {
+                if (host != "cryptox.live" && host != "www.cryptox.live" && host != "cryprtox.vercel.app") {
                     dispatchGoogleError("Google sign-in is only available inside the CryptoX app.")
                     return@runOnUiThread
                 }
