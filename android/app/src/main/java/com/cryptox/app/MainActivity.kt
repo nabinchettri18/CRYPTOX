@@ -138,7 +138,7 @@ class MainActivity : ComponentActivity() {
         if (savedInstanceState == null) webView.loadUrl(homeUrl) else webView.restoreState(savedInstanceState)
     }
 
-    private inner class NativeGoogleBridge {
+    inner class NativeGoogleBridge {
         @JavascriptInterface
         fun signInWithGoogle() {
             runOnUiThread {
