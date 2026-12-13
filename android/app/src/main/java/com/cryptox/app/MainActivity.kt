@@ -13,10 +13,19 @@ import android.webkit.*
 import android.widget.FrameLayout
 import android.widget.ProgressBar
 import android.widget.Toast
+import androidx.credentials.CredentialManager
+import androidx.credentials.CustomCredential
+import androidx.credentials.GetCredentialRequest
+import androidx.lifecycle.lifecycleScope
+import com.google.android.libraries.identity.googleid.GetGoogleIdOption
+import com.google.android.libraries.identity.googleid.GoogleIdTokenCredential
+import kotlinx.coroutines.launch
+import org.json.JSONObject
 
 class MainActivity : Activity() {
     private lateinit var webView: WebView
     private lateinit var progress: ProgressBar
+    private lateinit var credentialManager: CredentialManager
     private var fileCallback: ValueCallback<Array<Uri>>? = null
     private val fileRequestCode = 4102
     private val homeUrl = "https://cryprtox.vercel.app"
@@ -25,20 +34,18 @@ class MainActivity : Activity() {
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
 
-        // Match Android system bars to CryptoX's black app background.
         window.statusBarColor = android.graphics.Color.BLACK
         window.navigationBarColor = android.graphics.Color.BLACK
-        window.decorView.systemUiVisibility = 0 // white status/navigation icons on dark bars
+        window.decorView.systemUiVisibility = 0
         if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.Q) {
             window.isStatusBarContrastEnforced = false
             window.isNavigationBarContrastEnforced = false
         }
 
+        credentialManager = CredentialManager.create(this)
+
         val root = FrameLayout(this)
         root.setBackgroundColor(android.graphics.Color.BLACK)
-        // Android 15+ enforces edge-to-edge for apps targeting API 35.
-        // Apply system-bar insets so the website never renders beneath the
-        // status bar or gesture/navigation area on OnePlus and other devices.
         root.setOnApplyWindowInsetsListener { view, insets ->
             val top: Int
             val bottom: Int
@@ -54,9 +61,8 @@ class MainActivity : Activity() {
                 }
             }
             view.setPadding(0, top, 0, bottom)
-            if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.R) {
-                WindowInsets.CONSUMED
-            } else {
+            if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.R) WindowInsets.CONSUMED
+            else {
                 @Suppress("DEPRECATION")
                 insets.consumeSystemWindowInsets()
             }
@@ -81,6 +87,7 @@ class MainActivity : Activity() {
             allowContentAccess = true
             mediaPlaybackRequiresUserGesture = true
         }
+        webView.addJavascriptInterface(NativeGoogleBridge(), "CryptoXNative")
 
         webView.webViewClient = object : WebViewClient() {
             override fun shouldOverrideUrlLoading(view: WebView, request: WebResourceRequest): Boolean {
@@ -118,8 +125,7 @@ class MainActivity : Activity() {
                 fileCallback?.onReceiveValue(null)
                 fileCallback = callback
                 return try {
-                    val intent = params.createIntent()
-                    startActivityForResult(intent, fileRequestCode)
+                    startActivityForResult(params.createIntent(), fileRequestCode)
                     true
                 } catch (e: Exception) {
                     fileCallback = null
@@ -129,6 +135,66 @@ class MainActivity : Activity() {
         }
 
         if (savedInstanceState == null) webView.loadUrl(homeUrl) else webView.restoreState(savedInstanceState)
+    }
+
+    private inner class NativeGoogleBridge {
+        @JavascriptInterface
+        fun signInWithGoogle() {
+            runOnUiThread {
+                val host = Uri.parse(webView.url.orEmpty()).host
+                if (host != "cryprtox.vercel.app") {
+                    dispatchGoogleError("Google sign-in is only available inside the CryptoX app.")
+                    return@runOnUiThread
+                }
+                lifecycleScope.launch {
+                    try {
+                        val googleOption = GetGoogleIdOption.Builder()
+                            .setServerClientId(BuildConfig.GOOGLE_WEB_CLIENT_ID)
+                            .setFilterByAuthorizedAccounts(false)
+                            .setAutoSelectEnabled(false)
+                            .build()
+                        val request = GetCredentialRequest.Builder()
+                            .addCredentialOption(googleOption)
+                            .build()
+                        val result = credentialManager.getCredential(this@MainActivity, request)
+                        val credential = result.credential
+                        if (credential is CustomCredential &&
+                            credential.type == GoogleIdTokenCredential.TYPE_GOOGLE_ID_TOKEN_CREDENTIAL
+                        ) {
+                            val googleCredential = GoogleIdTokenCredential.createFrom(credential.data)
+                            dispatchGoogleToken(googleCredential.idToken)
+                        } else {
+                            dispatchGoogleError("Google did not return a supported sign-in credential.")
+                        }
+                    } catch (e: Exception) {
+                        dispatchGoogleError(
+                            if (e::class.java.simpleName.contains("Cancellation", true)) "Google sign-in was cancelled."
+                            else "Google sign-in failed. Check your Google account and try again."
+                        )
+                    }
+                }
+            }
+        }
+    }
+
+    private fun dispatchGoogleToken(token: String) {
+        val safeToken = JSONObject.quote(token)
+        webView.post {
+            webView.evaluateJavascript(
+                "window.dispatchEvent(new CustomEvent('cryptox-google-id-token',{detail:{token:$safeToken}}));",
+                null
+            )
+        }
+    }
+
+    private fun dispatchGoogleError(message: String) {
+        val safeMessage = JSONObject.quote(message)
+        webView.post {
+            webView.evaluateJavascript(
+                "window.dispatchEvent(new CustomEvent('cryptox-google-auth-error',{detail:{message:$safeMessage}}));",
+                null
+            )
+        }
     }
 
     @Deprecated("Deprecated in Android API; retained for compatibility with this simple Activity")
