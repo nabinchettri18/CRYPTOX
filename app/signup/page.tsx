@@ -1,8 +1,14 @@
 "use client";
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import Link from "next/link";
 import { createSupabaseBrowserClient } from "@/lib/supabase/client";
 import { getPublicAuthError } from "@/lib/auth-errors";
+
+declare global {
+  interface Window {
+    CryptoXNative?: { signInWithGoogle: () => void };
+  }
+}
 
 export default function SignupPage() {
   const [mode, setMode] = useState<"login" | "signup">("signup");
@@ -12,17 +18,53 @@ export default function SignupPage() {
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState("");
 
+  useEffect(() => {
+    async function handleNativeGoogleToken(event: Event) {
+      const token = (event as CustomEvent<{ token?: string }>).detail?.token;
+      if (!token) return;
+      setBusy(true);
+      setError("");
+      try {
+        const supabase = createSupabaseBrowserClient();
+        const { error: tokenError } = await supabase.auth.signInWithIdToken({
+          provider: "google",
+          token,
+        });
+        if (tokenError) throw tokenError;
+        window.location.assign("/");
+      } catch (err) {
+        setError(getPublicAuthError(err, "Google sign-in could not be completed. Try again."));
+        setBusy(false);
+      }
+    }
+
+    function handleNativeGoogleError(event: Event) {
+      const message = (event as CustomEvent<{ message?: string }>).detail?.message;
+      setError(message || "Google sign-in failed. Try again.");
+      setBusy(false);
+    }
+
+    window.addEventListener("cryptox-google-id-token", handleNativeGoogleToken);
+    window.addEventListener("cryptox-google-auth-error", handleNativeGoogleError);
+    return () => {
+      window.removeEventListener("cryptox-google-id-token", handleNativeGoogleToken);
+      window.removeEventListener("cryptox-google-auth-error", handleNativeGoogleError);
+    };
+  }, []);
+
   async function signInWithGoogle() {
     setBusy(true);
     setError("");
     try {
-      // Create the client only after an explicit user action. This prevents
-      // missing preview environment variables from crashing static prerendering.
+      if (window.CryptoXNative?.signInWithGoogle) {
+        window.CryptoXNative.signInWithGoogle();
+        return;
+      }
       const supabase = createSupabaseBrowserClient();
       const { error: oauthError } = await supabase.auth.signInWithOAuth({
         provider: "google",
         options: {
-          redirectTo: `${window.location.origin}/auth/callback`,
+          redirectTo: "https://www.cryptox.live/auth/callback",
           queryParams: { prompt: "select_account" },
         },
       });
