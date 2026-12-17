@@ -16,8 +16,8 @@ android {
         applicationId = "com.cryptox.app"
         minSdk = 24
         targetSdk = 35
-        versionCode = 7
-        versionName = "1.2.3"
+        versionCode = 8
+        versionName = "1.2.4"
         buildConfigField("String", "GOOGLE_WEB_CLIENT_ID", "\"295237630245-sc4qo9faopvfre45aakgslebtn62icl0.apps.googleusercontent.com\"")
     }
 

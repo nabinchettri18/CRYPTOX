@@ -18,7 +18,7 @@ import androidx.credentials.CredentialManager
 import androidx.credentials.CustomCredential
 import androidx.credentials.GetCredentialRequest
 import androidx.lifecycle.lifecycleScope
-import com.google.android.libraries.identity.googleid.GetGoogleIdOption
+import com.google.android.libraries.identity.googleid.GetSignInWithGoogleOption
 import com.google.android.libraries.identity.googleid.GoogleIdTokenCredential
 import kotlinx.coroutines.launch
 import org.json.JSONObject
@@ -149,11 +149,10 @@ class MainActivity : ComponentActivity() {
                 }
                 lifecycleScope.launch {
                     try {
-                        val googleOption = GetGoogleIdOption.Builder()
-                            .setServerClientId(BuildConfig.GOOGLE_WEB_CLIENT_ID)
-                            .setFilterByAuthorizedAccounts(false)
-                            .setAutoSelectEnabled(false)
-                            .build()
+                        // Explicit user-initiated Google sign-in presents the account chooser.
+                        val googleOption = GetSignInWithGoogleOption.Builder(
+                            BuildConfig.GOOGLE_WEB_CLIENT_ID
+                        ).build()
                         val request = GetCredentialRequest.Builder()
                             .addCredentialOption(googleOption)
                             .build()
