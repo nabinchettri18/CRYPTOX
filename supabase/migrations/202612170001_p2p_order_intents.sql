@@ -22,7 +22,7 @@ create index if not exists p2p_orders_seller_created_idx
 -- A participant must not be able to arbitrarily update order status or amounts.
 drop policy if exists "buyer creates order" on public.p2p_orders;
 drop policy if exists "participants update order" on public.p2p_orders;
-revoke insert, update, delete on public.p2p_orders from authenticated;
+revoke update, delete on public.p2p_orders from authenticated;
 
 -- Order creation is performed by a narrowly scoped invoker function.
 -- An active ad must exist, the caller must be one of its counterparties,
@@ -122,16 +122,22 @@ create policy "order create through matching active ad"
       (buyer_id = (select auth.uid()) and exists (
         select 1 from public.p2p_ads a
         where a.id = ad_id and a.owner_id = seller_id and a.side = 'sell' and a.status = 'active'
+          and fiat_amount between a.min_amount and a.max_amount
+          and price = a.price and asset = a.asset and fiat = a.fiat
+          and crypto_amount = round(fiat_amount / a.price, 8)
       ))
       or
       (seller_id = (select auth.uid()) and exists (
         select 1 from public.p2p_ads a
         where a.id = ad_id and a.owner_id = buyer_id and a.side = 'buy' and a.status = 'active'
+          and fiat_amount between a.min_amount and a.max_amount
+          and price = a.price and asset = a.asset and fiat = a.fiat
+          and crypto_amount = round(fiat_amount / a.price, 8)
       ))
     )
   );
 
-grant select on public.p2p_orders to authenticated;
+grant select, insert on public.p2p_orders to authenticated;
 grant execute on function public.create_p2p_order(uuid,numeric,uuid) to authenticated;
 
 -- No balance reservation, transfer, release, or escrow is performed by this migration.
