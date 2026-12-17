@@ -63,3 +63,5 @@ jobs:
           path: android/app/build/outputs/apk/release/app-release.apk
           if-no-files-found: error
           retention-days: 30
+
+# Rebuild for Android Credential Manager account chooser update.
